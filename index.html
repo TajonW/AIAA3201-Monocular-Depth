@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Equal-budget depth refinement results and visual demonstrations for AIAA 3201 Project 3." data-zh-content="AIAA 3201 项目 3 的等预算深度细化结果与视觉演示。">
+  <title data-zh="单目度量深度估计与视频一致性 | AIAA 3201">Monocular Metric Depth and Video Consistency | AIAA 3201</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="language.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="course" href="#main">AIAA 3201 <span data-zh="项目 3">Project 3</span></a>
+      <nav aria-label="Project sections" data-zh-aria-label="项目章节">
+        <a class="theme-results" href="#results" data-zh="结果">Results</a>
+        <a class="theme-method" href="#method" data-zh="方法">Method</a>
+        <a class="theme-video" href="#video" data-zh="视频">Video</a>
+        <a class="theme-app" href="#application" data-zh="应用">Application</a>
+      </nav>
+      <div class="header-actions">
+        <details class="language-switch" id="page-language" hidden>
+          <summary class="language-trigger" aria-label="Language · English">
+            <span class="language-prefix" data-zh="语言">Language</span>
+            <span class="current-language" lang="en">English</span>
+          </summary>
+          <div class="language-options" role="group" aria-label="Page language" data-zh-aria-label="页面语言">
+            <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+            <button type="button" data-language="zh-CN" lang="zh-CN" aria-pressed="false">中文</button>
+          </div>
+        </details>
+        <a class="github" href="https://github.com/TajonW/AIAA3201-Monocular-Depth" data-zh="代码">Code</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="motion-backdrop" data-motion aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow" data-motion data-zh="单目度量深度估计与视频一致性">Monocular metric depth &amp; video consistency</p>
+          <h1 id="title" data-motion data-zh="学习如何选择深度细化位置">Learning where to refine depth</h1>
+          <p class="authors" data-motion>Tingzhi WANG <span aria-hidden="true">·</span> Dongyou LI</p>
+          <div class="hero-result" data-motion>
+            <p class="hero-metric"><strong data-zh="边界 AbsRel">Boundary AbsRel</strong><span data-zh="同为 50% 更新预算">Same 50% update budget</span></p>
+            <div class="hero-values">
+              <div><strong>0.169296</strong><span data-zh="均匀半量更新">Uniform half update</span></div>
+              <span class="metric-arrow" aria-hidden="true">→</span>
+              <div><strong>0.166498</strong><span data-zh="学习式筛选（不含置信度）">Learned without confidence</span></div>
+            </div>
+            <p class="hero-outcome" data-zh="NYU Depth V2 官方测试集上相对降低约 1.65%。">About 1.65% lower on the NYU Depth V2 test split.</p>
+          </div>
+        </div>
+        <figure class="hero-figure" data-motion>
+          <a class="hero-panels" href="assets/nyu-0435-improvement.png" aria-label="Open the full NYU test image 435 diagnostic" data-zh-aria-label="打开 NYU 测试图 #435 的完整诊断图">
+            <span><span class="crop crop-435 hero-uniform" aria-hidden="true"></span><span class="panel-label" data-zh="均匀半量更新">Uniform half update</span></span>
+            <span><span class="crop crop-435 hero-learned" aria-hidden="true"></span><span class="panel-label" data-zh="学习式筛选">Learned selection</span></span>
+            <span class="hero-gain-panel"><span class="crop crop-435 hero-gain" aria-hidden="true"></span><span class="panel-label" data-zh="相对均匀组的 AbsRel 改善">AbsRel gain vs. uniform</span></span>
+          </a>
+          <figcaption>
+            <strong data-zh="NYU #435 · 不含置信度版改善最大案例">NYU #435 · Largest improvement without confidence</strong>
+            <span class="hero-legend"><span aria-hidden="true"></span><span data-zh="蓝色表示像素误差下降。">Blue indicates lower pixel error.</span></span>
+            <a href="assets/nyu-0435-improvement.png" data-zh="打开完整诊断图">Open full diagnostic</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap sections">
+      <section class="section theme-results" id="results" aria-labelledby="results-title" tabindex="-1">
+        <div class="motion-backdrop" data-motion aria-hidden="true"></div>
+        <h2 id="results-title" data-motion data-zh="NYU Depth V2 等预算结果">Equal-budget results on NYU Depth V2</h2>
+        <p class="context" data-motion data-zh="654 张官方测试图。各方法逐图使用完整局部更新的一半绝对改变量。">654 official test images. Each method uses half the total absolute depth change of the full local update.</p>
+        <table class="main-table" data-motion>
+          <thead>
+            <tr><th scope="col" data-zh="方法">Method</th><th scope="col" data-zh="边界 AbsRel">Boundary AbsRel</th><th scope="col" data-zh="CPU 后处理（毫秒／图）">CPU post-processing (ms/image)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-zh="均匀半量更新">Uniform half update</th><td>0.169296</td><td>72.24</td></tr>
+            <tr class="primary-row"><th scope="row" data-zh="学习式筛选（不含置信度）">Learned, without confidence</th><td>0.166498</td><td>227.47</td></tr>
+            <tr><th scope="row" data-zh="学习式筛选（含置信度）">Learned, with confidence</th><td>0.166498</td><td>232.24</td></tr>
+          </tbody>
+        </table>
+        <p class="paired-counts" data-motion data-zh="相对均匀组，不含置信度版在 508 张图上改善、145 张退化、1 张持平。">Learned without confidence vs. uniform · 508 improved · 145 worsened · 1 tied</p>
+        <p class="note" data-motion data-zh="边界 AbsRel 差值的配对 95% 置信区间为 [−0.003118, −0.002487]。耗时不含 UniDepthV2 推理。">The paired 95% interval is [−0.003118, −0.002487]. Timing excludes UniDepthV2 inference.</p>
+
+        <details class="disclosure" data-motion>
+          <summary data-zh="展开完整实验结果">Full experiment results</summary>
+          <div class="detail-body">
+            <div class="table-scroll" role="region" aria-label="Scrollable table of all six methods and metrics" data-zh-aria-label="可横向滚动的六种方法完整结果表" tabindex="0">
+              <table class="full-table">
+                <thead>
+                  <tr><th scope="col" data-zh="方法">Method</th><th scope="col" data-zh="边界 AbsRel">Boundary AbsRel</th><th scope="col" data-zh="全图 AbsRel">Image AbsRel</th><th scope="col" data-zh="纹理区新增跳变">New texture jumps</th><th scope="col" data-zh="CPU 毫秒／图">CPU ms/image</th><th scope="col" data-zh="更新预算">Update budget</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row" data-zh="原始 UniDepthV2">Raw UniDepthV2</th><td>0.170171</td><td>0.114546</td><td>0</td><td>0</td><td>0%</td></tr>
+                  <tr><th scope="row" data-zh="完整局部灰度细化">Full local grayscale</th><td>0.168876</td><td>0.114458</td><td>12,875</td><td>69.91</td><td>100%</td></tr>
+                  <tr><th scope="row" data-zh="均匀半量更新">Uniform half update</th><td>0.169296</td><td>0.114479</td><td>4,507</td><td>72.24</td><td>50%</td></tr>
+                  <tr><th scope="row" data-zh="按不确定性排序">Uncertainty ranking</th><td>0.169891</td><td>0.114546</td><td>15,815</td><td>85.29</td><td>50%</td></tr>
+                  <tr class="primary-row"><th scope="row" data-zh="学习式筛选（不含置信度）">Learned, without confidence</th><td>0.166498</td><td>0.114185</td><td>2,721</td><td>227.47</td><td>50%</td></tr>
+                  <tr><th scope="row" data-zh="学习式筛选（含置信度）">Learned, with confidence</th><td>0.166498</td><td>0.114184</td><td>2,790</td><td>232.24</td><td>50%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" data-zh="预算在评估裁剪区域内计算。新增跳变在固定的纹理像素对上计数。">Update budgets are measured within the evaluation crop. New jumps are counted on fixed texture pairs.</p>
+          </div>
+        </details>
+
+        <div class="case-section">
+          <div class="motion-backdrop" data-motion aria-hidden="true"></div>
+          <h3 data-motion data-zh="改善与退化案例">Where learned selection helps and fails</h3>
+          <p class="context" data-motion data-zh="差值为不含置信度的学习组减去均匀组的边界 AbsRel。">Boundary AbsRel change for learned selection without confidence vs. uniform.</p>
+          <div class="case-grid">
+            <figure class="case good-case" data-motion>
+              <div class="case-heading"><strong data-zh="改善最大 · #435">Largest improvement · #435</strong><span class="delta">−0.025405</span></div>
+              <a class="case-panels" href="assets/nyu-0435-improvement.png" aria-label="Open the full improvement diagnostic for NYU image 435" data-zh-aria-label="打开 NYU 图 #435 的完整改善诊断图">
+                <span><span class="crop crop-435 case-rgb" aria-hidden="true"></span><span class="panel-label" data-zh="RGB 局部">RGB crop</span></span>
+                <span><span class="crop crop-435 case-gain" aria-hidden="true"></span><span class="panel-label" data-zh="误差改善色阶 ±0.1662">Gain scale ±0.1662</span></span>
+              </a>
+              <figcaption><span data-zh="前景轮廓附近误差下降。">Error falls along the foreground contour.</span><a href="assets/nyu-0435-improvement.png" data-zh="完整诊断图">Full diagnostic</a></figcaption>
+            </figure>
+            <figure class="case bad-case" data-motion>
+              <div class="case-heading"><strong data-zh="退化最大 · #297">Largest regression · #297</strong><span class="delta">+0.006824</span></div>
+              <a class="case-panels" href="assets/nyu-0297-regression.png" aria-label="Open the full regression diagnostic for NYU image 297" data-zh-aria-label="打开 NYU 图 #297 的完整退化诊断图">
+                <span><span class="crop crop-297 case-rgb" aria-hidden="true"></span><span class="panel-label" data-zh="RGB 局部">RGB crop</span></span>
+                <span><span class="crop crop-297 case-gain" aria-hidden="true"></span><span class="panel-label" data-zh="误差改善色阶 ±0.02918">Gain scale ±0.02918</span></span>
+              </a>
+              <figcaption><span data-zh="桌面边缘误差上升。">Error rises along the table edge.</span><a href="assets/nyu-0297-regression.png" data-zh="完整诊断图">Full diagnostic</a></figcaption>
+            </figure>
+          </div>
+          <p class="note" data-motion data-zh="蓝色表示误差下降，红色表示误差上升。两图使用各自的色阶。">Blue marks lower error and red marks higher error. Each image has its own scale.</p>
+        </div>
+      </section>
+
+      <section class="section theme-method" id="method" aria-labelledby="method-title" tabindex="-1">
+        <div class="motion-backdrop" data-motion aria-hidden="true"></div>
+        <h2 id="method-title" data-motion data-zh="方向 C · 学习式深度细化">Direction C · Learned depth refinement</h2>
+        <ol class="pipeline" aria-label="Direction C inference sequence" data-zh-aria-label="方向 C 推理流程">
+          <li data-motion data-zh="冻结的 UniDepthV2">Frozen UniDepthV2</li>
+          <li data-motion data-zh="灰度引导的局部候选更新">Local grayscale proposals</li>
+          <li data-motion data-zh="学习排序">Learned ranking</li>
+          <li data-motion data-zh="按预算加权">Budget-matched updates</li>
+        </ol>
+        <p class="context" data-motion data-zh="梯度提升回归器用 RGB 和预测深度特征估计边缘处候选更新的误差降幅。">A gradient-boosted regressor uses RGB and predicted-depth features to score updates near depth edges.</p>
+        <p class="scale" data-motion><strong data-zh="方向 B · 固定尺度 0.94">Direction B · Fixed scale 0.94</strong> <span data-zh="全图 AbsRel 从 0.114609 降至 0.101601（独立 CPU FP32 基线）。">Full-image AbsRel falls from 0.114609 to 0.101601 against its own CPU FP32 baseline.</span></p>
+      </section>
+
+      <section class="section theme-video" id="video" aria-labelledby="video-title" tabindex="-1">
+        <div class="motion-backdrop" data-motion aria-hidden="true"></div>
+        <div class="section-heading" data-motion>
+          <h2 id="video-title" data-zh="逐帧与视频深度对比">Frame-wise and video depth</h2>
+          <span class="fact" data-zh="70 帧 · 24 帧／秒">70 frames · 24 fps</span>
+        </div>
+        <figure class="video-figure" data-motion>
+          <div class="video-labels" aria-hidden="true"><span data-zh="RGB 原始画面">RGB</span><span>Depth Anything V2-Small</span><span>Video Depth Anything-Small</span></div>
+          <video controls playsinline preload="metadata" width="1944" height="488" poster="assets/rollercoaster-poster.png" aria-label="Rollercoaster video. Left RGB, center frame-wise Depth Anything V2-Small relative depth, right Video Depth Anything-Small relative depth." data-zh-aria-label="过山车视频。左栏为 RGB 原始画面，中栏为 Depth Anything V2-Small 的逐帧相对深度，右栏为 Video Depth Anything-Small 的相对深度。">
+            <source src="assets/rollercoaster-70.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <span data-zh="在车辆附近的跟踪点上，视频模型的逐帧变化更小。两种模型分别以整段固定色阶显示相对深度。">The video model varies less at tracked points near the vehicle. Each model uses a fixed full-clip range for relative depth.</span>
+            <a href="assets/rollercoaster-70.mp4" data-zh="打开原 MP4">Open MP4</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section theme-app" id="application" aria-labelledby="application-title" tabindex="-1">
+        <div class="motion-backdrop" data-motion aria-hidden="true"></div>
+        <div class="section-heading" data-motion>
+          <h2 id="application-title" data-zh="基于深度的背景虚化">Depth-aware background blur</h2>
+          <span class="fact">NYU #435</span>
+        </div>
+        <div class="app-pair">
+          <figure data-motion>
+            <div class="crop app-raw" role="img" aria-label="Background blur with original UniDepthV2 depth" data-zh-aria-label="用原始 UniDepthV2 深度渲染的背景虚化"></div>
+            <figcaption data-zh="原始 UniDepthV2 深度">Original UniDepthV2 depth</figcaption>
+          </figure>
+          <figure data-motion>
+            <div class="crop app-refined" role="img" aria-label="Background blur with depth scaled by 0.94 and then locally refined" data-zh-aria-label="用 0.94 校准后再做局部灰度细化的深度渲染的背景虚化"></div>
+            <figcaption data-zh="0.94 校准＋局部灰度细化">0.94 scale + local grayscale refinement</figcaption>
+          </figure>
+        </div>
+        <p class="context" data-motion data-zh="两张图使用同一焦点像素和相同的虚化参数。">Both renders use the same focus pixel and blur settings.</p>
+        <details class="disclosure" data-motion>
+          <summary data-zh="展开完整虚化对照">Full blur comparison</summary>
+          <figure class="detail-body">
+            <a href="assets/nyu-0435-background-blur.png"><img src="assets/nyu-0435-background-blur.png" width="3125" height="1775" loading="lazy" alt="NYU image 435. Original and calibrated-refined depth, their rendered blur outputs, and the RGB difference map." data-zh-alt="NYU 图 #435 的原始深度、校准细化深度、对应的两张虚化图及 RGB 差异图。"></a>
+            <figcaption class="note" data-zh="原始深度与校准深度的对焦距离分别为 1.36 米和 1.28 米。RGB 差异主要集中在前景轮廓附近。">Focus distances are 1.36 m for original depth and 1.28 m after scaling. RGB differences cluster near the foreground contour.</figcaption>
+          </figure>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer data-motion><div class="wrap footer-inner"><span data-zh="AIAA 3201 · 计算机视觉导论">AIAA 3201 · Introduction to Computer Vision</span><a href="https://github.com/TajonW/AIAA3201-Monocular-Depth" data-zh="在 GitHub 查看代码和实验记录">Code and experiment records on GitHub</a></div></footer>
+</body>
+</html>
+
