@@ -1,0 +1,6 @@
+method,distance_px,images,boundary_absrel,selected
+learned_no_confidence,,120,0.16590876760298864,True
+semantic,3,120,0.16590868336329703,True
+semantic,6,120,0.16590983114295496,False
+instance,3,120,0.16590953560774305,False
+instance,6,120,0.165909486172879,True

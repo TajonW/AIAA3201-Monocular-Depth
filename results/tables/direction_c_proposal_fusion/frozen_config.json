@@ -1,0 +1,26 @@
+{
+  "arms": {
+    "rgb": [
+      "rgb"
+    ],
+    "rgb_semantic": [
+      "rgb",
+      "semantic"
+    ],
+    "rgb_instance": [
+      "rgb",
+      "instance"
+    ],
+    "rgb_semantic_instance": [
+      "rgb",
+      "semantic",
+      "instance"
+    ]
+  },
+  "common_budget_fraction_of_full_rgb": 0.5,
+  "winner": "Highest predicted AbsRel gain for a full proposal; RGB wins exact ties, then semantic.",
+  "budget_fallback": "Use the original RGB candidates if the selected proposals cannot reach the budget.",
+  "rgb_frozen_sha256": "53fb2fb810dafabd4d98dba5015ef3d1519c76804ac57797bd960ffad56948d7",
+  "segmentation_frozen_sha256": "6932b34d261802da2cb133e002b64d65a2bc03159a8c1da7a2744c164afb029f",
+  "script_sha256": "50d2b368ab1e99b1a389ee01757854249fc317629557e9029d9e01f091697ca3"
+}

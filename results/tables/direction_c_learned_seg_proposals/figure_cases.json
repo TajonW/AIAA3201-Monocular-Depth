@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "source": "semantic",
+      "matlab_index": 88,
+      "rank": "best",
+      "boundary_absrel_delta": -0.011453171381337057,
+      "crop_xyxy_exclusive": [
+        173,
+        139,
+        384,
+        286
+      ],
+      "figure": "semantic_nyu_0088_best.png"
+    },
+    {
+      "source": "semantic",
+      "matlab_index": 464,
+      "rank": "worst",
+      "boundary_absrel_delta": 0.0040114583014615735,
+      "crop_xyxy_exclusive": [
+        429,
+        155,
+        640,
+        302
+      ],
+      "figure": "semantic_nyu_0464_worst.png"
+    },
+    {
+      "source": "instance",
+      "matlab_index": 88,
+      "rank": "best",
+      "boundary_absrel_delta": -0.011121058980103404,
+      "crop_xyxy_exclusive": [
+        173,
+        139,
+        384,
+        286
+      ],
+      "figure": "instance_nyu_0088_best.png"
+    },
+    {
+      "source": "instance",
+      "matlab_index": 464,
+      "rank": "worst",
+      "boundary_absrel_delta": 0.004014505984359096,
+      "crop_xyxy_exclusive": [
+        429,
+        155,
+        640,
+        302
+      ],
+      "figure": "instance_nyu_0464_worst.png"
+    }
+  ],
+  "selection": "Each route selects its lowest and highest learned-minus-uniform boundary AbsRel from the frozen test."
+}

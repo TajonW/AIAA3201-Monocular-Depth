@@ -1,0 +1,5 @@
+# Preserve the exact bytes of the source and evidence referenced by SHA-256 receipts.
+*.py -text
+*.yaml -text
+*.json -text
+*.csv -text

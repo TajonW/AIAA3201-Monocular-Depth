@@ -1,0 +1,154 @@
+{
+  "script_sha256": "7b73780b48c8f44199fc638d133a33a6e5cc82e1e9b7bd411a5a43c785bee6ea",
+  "input_sha256": {
+    "outputs\\video\\rollercoaster_70_518\\input_rgb.npz": "7c0ea840bf364c3828ba2c862f9090f9e16c31ec4837b65853e41b1648b0beb2",
+    "outputs\\video\\rollercoaster_70_518\\depths.npz": "b38f70fd385865e9b6da928989df59c7343b6931f86f2c6031bae0c28f0c7af9",
+    "outputs\\framewise\\rollercoaster_70\\normalization.json": "7c4ba5ba618e09a1f4d3b172c54fc4d5323d15743bc449d44dce7ca63200bc4e",
+    "outputs\\video\\rollercoaster_70_518\\normalization.json": "ac6a7e70ead79fe4e6376eae6d5aa77e5ece8740b56fea9cd5122d1fa122c43d",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000006\\relative_depth.npy": "11831f49e62cceedf9c0aa40332c2134fe4d17080027fe43ed281118a51c2408",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000007\\relative_depth.npy": "c3d697f01d32a7c4e7fb4f2adc7e28a0034fb00401989569f1a362e603c857de",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000008\\relative_depth.npy": "45b8cf02b04d234fdece9e0163a44b42e760e241228c521381385da61d33f682",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000009\\relative_depth.npy": "4def02e4db4c3d3bf5cb4cd9a76f76a0c8ee41f4f2fe2ec6fc5ccb21003428de",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000010\\relative_depth.npy": "aba2da273d8acf8cac043fd1afafcad13d6a94de4d2df1f6f631d6769b91a41b",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000011\\relative_depth.npy": "02f55e1fe1fe43f14e48e6fc729f6fb2cf5504fa2c0965a06690999aceb5e6f6",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000012\\relative_depth.npy": "54dd250053bb86d097056886dad95f6751082a9665091cec83d6d10f1375c915",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000013\\relative_depth.npy": "ada86fd7bc8c02b68e6f532f876e1d857c7cf7af1c2a94a75deffdd087a72371",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000014\\relative_depth.npy": "d9d8dfc1fb9964f76138f2e3d2aabf91d4de9891e9d3a06e7804ad87be55befe",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000015\\relative_depth.npy": "9bb16677bb282906ae3dc553d40139f9e6f227aa7124528c72013759d375b2cc",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000016\\relative_depth.npy": "ee1b5681d5fb057477a52aaf53cff632e1ee6bf696b46a23db14c97a0a889e54",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000017\\relative_depth.npy": "05f7f56461ee8a7045d873bb1bbb0b069544dc4729eb7e94415e0d2812acca31",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000028\\relative_depth.npy": "d83a448fac8b5aad8453304f7008d96b77e288cd591c976c81435f7a3cf2a3c0",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000029\\relative_depth.npy": "3eff2c2f1a8082aa8edaf831c22e5a0808622b662d37f464f02620de81b360d7",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000030\\relative_depth.npy": "af1db4dad76f2fe7c9b06c21b62c2dcad7c55edb710bcffefa38d44b5069831b",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000031\\relative_depth.npy": "2bd7daa92c6ab905a638cb5bb5bebcaf1b73f67add9b9523a3eac2f42b1c0d3d",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000032\\relative_depth.npy": "dcc50cf6d8c3ae90d6cb7b032abf71641ced4a34b6157cac3f3c6dccb2487763",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000033\\relative_depth.npy": "b48da95cae84eaaceb8e751d7abd734e40017080896eae925e7055e0e8201152",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000034\\relative_depth.npy": "80d3fbcb980ca5ef39fecda53499465640fb98ad825ed92abd8f1cecee31ce71",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000035\\relative_depth.npy": "83a17a80c299ad00350972b56e3c5f82036d0fbc2854f3bbeadc83e3877e02d1",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000036\\relative_depth.npy": "82cc84a889ab2f682d24424d17b00569083d390a96a8b4cab966d83b8ea52a69",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000037\\relative_depth.npy": "e69ceee6fac7a817c87f1e3e07cc6dde3ce93f5ac4211d961a4154237f4fef2d",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000038\\relative_depth.npy": "48a8fa13c985621cbc3ba2fd1209c19685e9922b16faf8bdbb6317fe9cec72ed",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000039\\relative_depth.npy": "0dd7543a8bd1bca9d83270b185a457241bf1fdcdc95148aa2d5f1606ddee4b00",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000040\\relative_depth.npy": "f55a73ecb73dd312c3fbc66c3b00e29aa6659344a9f38da926ac3fc2de2dbfa1",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000041\\relative_depth.npy": "d7f978eda066f46e1482499ea4ad0d94d1222e26602b280aece8c587515015e2",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000042\\relative_depth.npy": "60f46f2f634e4f19011eb31b2dfc837c6f1f776351a09a848eecd9071b228c9d",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000043\\relative_depth.npy": "ae03b838ed89a87cabba4e85165253062a9f61655dd43dce4f4a4aef5f8a8bfc",
+    "outputs\\framewise\\rollercoaster_70\\frames\\000044\\relative_depth.npy": "03427fae5e09bc1b4ad7dd8d66445cdbc5519161d992d19fb58037f7dc813560"
+  },
+  "normalization": [
+    {
+      "mode": "global_minmax_over_processed_frames",
+      "minimum": 0.0,
+      "maximum": 3.818237781524658,
+      "palette": "inferno",
+      "frame_count": 70,
+      "units": "relative; not meters",
+      "scope": "entire processed prefix",
+      "constant_map_policy": "map to palette minimum when maximum equals minimum"
+    },
+    {
+      "palette": "inferno",
+      "minimum": 0.0,
+      "maximum": 7.4338297843933105,
+      "frame_count": 70,
+      "scope": "entire processed prefix",
+      "mode": "global_minmax",
+      "units": "relative; not meters",
+      "lookup": "official floor(normalized * 255) into 256-color table"
+    }
+  ],
+  "cases": {
+    "06_17": [
+      6,
+      17,
+      [
+        110,
+        65,
+        330,
+        165
+      ]
+    ],
+    "28_44": [
+      28,
+      44,
+      [
+        130,
+        55,
+        330,
+        205
+      ]
+    ]
+  },
+  "parameters": {
+    "sky_hsv": [
+      [
+        95,
+        50,
+        80
+      ],
+      [
+        120,
+        255,
+        255
+      ]
+    ],
+    "green_hsv": [
+      [
+        25,
+        45,
+        30
+      ],
+      [
+        95,
+        255,
+        255
+      ]
+    ],
+    "near_green_dilation_diameter": 11,
+    "max_current_vehicle_distance_px": 15,
+    "control_distance_bins_px": 1,
+    "control_last_bin_at": 20,
+    "minimum_control_pixels_per_bin": 5,
+    "primary_history": 3,
+    "sensitivity_history": [
+      1,
+      3,
+      5
+    ],
+    "erosion_radii": [
+      0,
+      1
+    ],
+    "leak_thresholds": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "sources": [
+    "https://arxiv.org/html/2501.12375v1",
+    "https://arxiv.org/abs/1805.01328"
+  ],
+  "inference_performed": false,
+  "original_results_unchanged": true,
+  "protected_existing_vehicle_files_sha256": {
+    "results\\figures\\video_analysis\\vehicle_28_44_zoom_keyframes.png": "b1473a211f8d230ef3186619b0e48d71647586975563fe8c4bdd91445669f96d",
+    "results\\figures\\video_analysis\\vehicle_28_44_zoom_roi_context.png": "e9dd9373bf676ca8baabea5882c4cb25360b00b7c589905a10d880799396c1f5",
+    "results\\figures\\video_analysis\\vehicle_34_39.png": "ebbae8ebfe82cb4e41a7145abe89ed2fe39a36c323046f4dae70cc3de363910c",
+    "results\\figures\\video_analysis\\vehicle_track_06_17.png": "644d47c6e40d9cfde377c47c87ecd9ba2c25d70e7cba03be638d85fe3450e6bc",
+    "results\\figures\\video_analysis\\vehicle_track_diagnostic.png": "b0582a0eea00927f015fccd552974c2ef18c08b21315c222fec809e80f517b46",
+    "results\\tables\\video_analysis\\vehicle_28_44_zoom_manifest.json": "62cb3e1c6fef10f67e2063c8d989285b265ac196f5d9c518d5556a251706e411",
+    "results\\tables\\video_analysis\\vehicle_track_06_17_manifest.json": "dd8ed2bb2be29da70f3a95f065081d952cb2012d868631de5ce7a91b0b1aff8c",
+    "results\\tables\\video_analysis\\vehicle_track_06_17_per_track_metrics.csv": "1995d498bd868e9be6087f2ebc8ff5b6668c07a9e44bd7b03de7ad7e364e108f",
+    "results\\tables\\video_analysis\\vehicle_track_06_17_rgb_tracking_audit.csv": "c11ff81387b3022060db4ce10e518dc306319e9f6849ba95347dfc65dfa28e3e",
+    "results\\tables\\video_analysis\\vehicle_track_06_17_samples.csv": "c80be0987a12a4517334896e1c20ea31f51eb1a8199857db27f2066269c23ff8",
+    "results\\tables\\video_analysis\\vehicle_track_06_17_summary.json": "a9d667ae9ef0b37af4b4de846c7f96d0c01facd4de05d00f4c3502e95d5ba681",
+    "results\\tables\\video_analysis\\vehicle_track_diagnostic_manifest.json": "4e8712dee76cab2186f7737dd40a58734eb9aa2ec1f4fedbc7156c33fdee7639",
+    "results\\tables\\video_analysis\\vehicle_track_diagnostic_per_track_metrics.csv": "6c41c460938b747f7829c1eaa6ca62d09aa66c040c113a7e3304784b76298ba2",
+    "results\\tables\\video_analysis\\vehicle_track_diagnostic_rgb_tracking_audit.csv": "8b2423f30a9fd41e7ebc78a04cc2dad0f2f1baf024040d87517bb16e7b5743ed",
+    "results\\tables\\video_analysis\\vehicle_track_diagnostic_samples.csv": "c270858801ddd26bbe9b770ccc6f06f1260db5454c2ae6f35d6df448ca3e2734",
+    "results\\tables\\video_analysis\\vehicle_track_diagnostic_summary.json": "d29e134f7bedc0b9f4448e74d428b2434d8015983f4de5194648aaa692f2aaa3",
+    "results\\videos\\vehicle_28_44_zoom_original_24fps.mp4": "2dbf855ce187e61ee318cd805572c4fd001f605e7b6c2d888b63857d10f12fa4",
+    "results\\videos\\vehicle_28_44_zoom_review_4x_slower.mp4": "02cc19a1a5e31f74edb5556cf37900bde68c32c510016525fc8341ccd459d607"
+  }
+}

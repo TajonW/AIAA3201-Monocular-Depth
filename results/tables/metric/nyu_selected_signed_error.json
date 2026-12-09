@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "matlab_index": 469,
+      "valid_pixels": 238560,
+      "raw_mean_signed_error_m": 1.003391217053846,
+      "raw_median_signed_error_m": 1.125380516052246,
+      "raw_over_fraction": 0.9375880281690141,
+      "raw_under_fraction": 0.062411971830985916,
+      "raw_median_prediction_over_gt": 1.3363904610563275,
+      "clipped_mean_signed_error_m": 1.003391217053846,
+      "clipped_over_fraction": 0.9375880281690141,
+      "raw_pred_sha256": "eef69a02d38e228bd960297f9f71db149a20233ed099228d0e3c03d4225c3628"
+    },
+    {
+      "matlab_index": 88,
+      "valid_pixels": 238560,
+      "raw_mean_signed_error_m": 1.4982194926976997,
+      "raw_median_signed_error_m": 0.4515296220779419,
+      "raw_over_fraction": 0.906375754527163,
+      "raw_under_fraction": 0.09362424547283703,
+      "raw_median_prediction_over_gt": 1.3330760515206337,
+      "clipped_mean_signed_error_m": 0.9472215329297512,
+      "clipped_over_fraction": 0.906375754527163,
+      "raw_pred_sha256": "d03629207b855aa2abe308dd4d7c5433715c7a1012bae0ed260a9e9422c290db"
+    },
+    {
+      "matlab_index": 517,
+      "valid_pixels": 238560,
+      "raw_mean_signed_error_m": 0.5106610017238369,
+      "raw_median_signed_error_m": 0.20944428443908691,
+      "raw_over_fraction": 0.7955357142857142,
+      "raw_under_fraction": 0.2044642857142857,
+      "raw_median_prediction_over_gt": 1.073432654531842,
+      "clipped_mean_signed_error_m": 0.5106610017238369,
+      "clipped_over_fraction": 0.7955357142857142,
+      "raw_pred_sha256": "28906579ff242bb66cffabf4e40ba67d7340dc338d351168c68e4105692c3f03"
+    }
+  ],
+  "crop": [
+    45,
+    471,
+    41,
+    601
+  ],
+  "gt_range": "finite and .001 < GT < 10 m",
+  "sign_definition": "prediction minus filled ground truth; positive=overestimate",
+  "selection": "Previously selected high-AbsRel test illustrations only; not representative dataset sampling",
+  "scope": "Selected-case diagnosis, not global bias analysis or calibration fitting",
+  "inference_performed": false,
+  "predictions_modified": false
+}

@@ -1,0 +1,29 @@
+{
+  "selection": "Lowest boundary AbsRel among augmented methods on 195 development-validation images; test extremes are illustrative.",
+  "cases": [
+    {
+      "matlab_index": 351,
+      "method": "instance",
+      "boundary_absrel_delta": -0.00015740597657512567,
+      "figure": "nyu_0351_largest_gain.png",
+      "roi_xyxy_exclusive": [
+        409,
+        108,
+        620,
+        255
+      ]
+    },
+    {
+      "matlab_index": 125,
+      "method": "instance",
+      "boundary_absrel_delta": 0.00061093607981072,
+      "figure": "nyu_0125_largest_regression.png",
+      "roi_xyxy_exclusive": [
+        429,
+        261,
+        640,
+        408
+      ]
+    }
+  ]
+}

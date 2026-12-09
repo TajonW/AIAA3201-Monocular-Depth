@@ -1,0 +1,850 @@
+{
+  "protocol": "Custom RGB-revealed-sky residual diagnostic v1, NOT standard DBE/TAE or GT ghosting error",
+  "primary_settings": {
+    "history_frames": 3,
+    "erosion_px": 1,
+    "min_revealed_pixels": 10
+  },
+  "aggregation": "Equal weight per valid frame; identical RGB masks and matched-control weights for both models",
+  "groups": [
+    {
+      "case": "06_17",
+      "erosion_px": 0,
+      "history_frames": 1,
+      "model": "DA V2-Small",
+      "valid_frames": 11,
+      "frames": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 2398,
+      "equal_frame_means": {
+        "revealed_residual": 0.280344926498153,
+        "matched_control_residual": 0.20441196758594524,
+        "excess_residual": 0.07593295891220776,
+        "leak_rate_25": 0.41191585281076615,
+        "leak_rate_50": 0.25319425830453074,
+        "leak_rate_75": 0.13490034679083945
+      }
+    },
+    {
+      "case": "06_17",
+      "erosion_px": 0,
+      "history_frames": 1,
+      "model": "VDA-Small",
+      "valid_frames": 11,
+      "frames": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 2398,
+      "equal_frame_means": {
+        "revealed_residual": 0.27206310494379565,
+        "matched_control_residual": 0.21356569884465745,
+        "excess_residual": 0.058497406099138186,
+        "leak_rate_25": 0.3753621450994895,
+        "leak_rate_50": 0.2686863280929859,
+        "leak_rate_75": 0.16441450019300616
+      }
+    },
+    {
+      "case": "06_17",
+      "erosion_px": 0,
+      "history_frames": 3,
+      "model": "DA V2-Small",
+      "valid_frames": 9,
+      "frames": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 3515,
+      "equal_frame_means": {
+        "revealed_residual": 0.168435737490654,
+        "matched_control_residual": 0.13786559174516624,
+        "excess_residual": 0.030570145745487727,
+        "leak_rate_25": 0.2448414398437724,
+        "leak_rate_50": 0.1430622199451591,
+        "leak_rate_75": 0.07651297596351932
+      }
+    },
+    {
+      "case": "06_17",
+      "erosion_px": 0,
+      "history_frames": 3,
+      "model": "VDA-Small",
+      "valid_frames": 9,
+      "frames": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 3515,
+      "equal_frame_means": {
+        "revealed_residual": 0.157024923298094,
+        "matched_control_residual": 0.1431630032522285,
+        "excess_residual": 0.013861920045865506,
+        "leak_rate_25": 0.2217711166851478,
+        "leak_rate_50": 0.14887573151621913,
+        "leak_rate_75": 0.08837275272884176
+      }
+    },
+    {
+      "case": "06_17",
+      "erosion_px": 0,
+      "history_frames": 5,
+      "model": "DA V2-Small",
+      "valid_frames": 7,
+      "frames": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 3473,
+      "equal_frame_means": {
+        "revealed_residual": 0.13765679086957658,
+        "matched_control_residual": 0.11850885014500646,
+        "excess_residual": 0.019147940724570107,
+        "leak_rate_25": 0.20718055528267917,
+        "leak_rate_50": 0.11736965871844399,
+        "leak_rate_75": 0.05523914711308091
+      }
+    },
+    {
+      "case": "06_17",
+      "erosion_px": 0,
+      "history_frames": 5,
+      "model": "VDA-Small",
+      "valid_frames": 7,
+      "frames": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 3473,
+      "equal_frame_means": {
+        "revealed_residual": 0.12723415664264134,
+        "matched_control_residual": 0.12296894577856866,
+        "excess_residual": 0.00426521086407267,
+        "leak_rate_25": 0.1811823237182201,
+        "leak_rate_50": 0.12137181949712025,
+        "leak_rate_75": 0.0645542849637237
+      }
+    },
+    {
+      "case": "06_17",
+      "erosion_px": 1,
+      "history_frames": 1,
+      "model": "DA V2-Small",
+      "valid_frames": 10,
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 266,
+      "equal_frame_means": {
+        "revealed_residual": 0.037432172935223204,
+        "matched_control_residual": 0.01168528855245867,
+        "excess_residual": 0.02574688438276454,
+        "leak_rate_25": 0.04017316017316017,
+        "leak_rate_50": 0.023030303030303033,
+        "leak_rate_75": 0.013030303030303031
+      }
+    },
+    {
+      "case": "06_17",
+      "erosion_px": 1,
+      "history_frames": 1,
+      "model": "VDA-Small",
+      "valid_frames": 10,
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 266,
+      "equal_frame_means": {
+        "revealed_residual": 0.04516770583577454,
+        "matched_control_residual": 0.00884217824847101,
+        "excess_residual": 0.03632552758730353,
+        "leak_rate_25": 0.06425609478241057,
+        "leak_rate_50": 0.04303030303030303,
+        "leak_rate_75": 0.013030303030303031
+      }
+    },
+    {
+      "case": "06_17",
+      "erosion_px": 1,
+      "history_frames": 3,
+      "model": "DA V2-Small",
+      "valid_frames": 9,
+      "frames": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 839,
+      "equal_frame_means": {
+        "revealed_residual": 0.020182813259048596,
+        "matched_control_residual": 0.009988201406599076,
+        "excess_residual": 0.010194611852449518,
+        "leak_rate_25": 0.03192741381315627,
+        "leak_rate_50": 0.010216098451392569,
+        "leak_rate_75": 0.003703703703703704
+      }
+    },
+    {
+      "case": "06_17",
+      "erosion_px": 1,
+      "history_frames": 3,
+      "model": "VDA-Small",
+      "valid_frames": 9,
+      "frames": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 839,
+      "equal_frame_means": {
+        "revealed_residual": 0.011083494619621584,
+        "matched_control_residual": 0.008619536606171974,
+        "excess_residual": 0.002463958013449612,
+        "leak_rate_25": 0.011788051595372048,
+        "leak_rate_50": 0.006914606914606915,
+        "leak_rate_75": 0.005205205205205205
+      }
+    },
+    {
+      "case": "06_17",
+      "erosion_px": 1,
+      "history_frames": 5,
+      "model": "DA V2-Small",
+      "valid_frames": 7,
+      "frames": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 967,
+      "equal_frame_means": {
+        "revealed_residual": 0.01199308137542435,
+        "matched_control_residual": 0.011813998994686284,
+        "excess_residual": 0.00017908238073806527,
+        "leak_rate_25": 0.01813266990563223,
+        "leak_rate_50": 0.0024748250554702165,
+        "leak_rate_75": 0.0
+      }
+    },
+    {
+      "case": "06_17",
+      "erosion_px": 1,
+      "history_frames": 5,
+      "model": "VDA-Small",
+      "valid_frames": 7,
+      "frames": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "total_revealed_px": 967,
+      "equal_frame_means": {
+        "revealed_residual": 0.007266387821541035,
+        "matched_control_residual": 0.011342488108493101,
+        "excess_residual": -0.004076100286952067,
+        "leak_rate_25": 0.010473157592629128,
+        "leak_rate_50": 0.002332748565738941,
+        "leak_rate_75": 0.0005452562704471102
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 0,
+      "history_frames": 1,
+      "model": "DA V2-Small",
+      "valid_frames": 16,
+      "frames": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "total_revealed_px": 3218,
+      "equal_frame_means": {
+        "revealed_residual": 0.2891307808458805,
+        "matched_control_residual": 0.17101763245039134,
+        "excess_residual": 0.11811314839548917,
+        "leak_rate_25": 0.37164470848823955,
+        "leak_rate_50": 0.2725994451073609,
+        "leak_rate_75": 0.17031424299232165
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 0,
+      "history_frames": 1,
+      "model": "VDA-Small",
+      "valid_frames": 16,
+      "frames": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "total_revealed_px": 3218,
+      "equal_frame_means": {
+        "revealed_residual": 0.29278898425400257,
+        "matched_control_residual": 0.1620063261264765,
+        "excess_residual": 0.13078265812752607,
+        "leak_rate_25": 0.3676895996181339,
+        "leak_rate_50": 0.284861175389863,
+        "leak_rate_75": 0.1974962628724687
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 0,
+      "history_frames": 3,
+      "model": "DA V2-Small",
+      "valid_frames": 14,
+      "frames": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "total_revealed_px": 5187,
+      "equal_frame_means": {
+        "revealed_residual": 0.24522067393575395,
+        "matched_control_residual": 0.09968733934286196,
+        "excess_residual": 0.145533334592892,
+        "leak_rate_25": 0.28990408240671633,
+        "leak_rate_50": 0.21288027946866697,
+        "leak_rate_75": 0.14626881823397464
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 0,
+      "history_frames": 3,
+      "model": "VDA-Small",
+      "valid_frames": 14,
+      "frames": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "total_revealed_px": 5187,
+      "equal_frame_means": {
+        "revealed_residual": 0.248746607452631,
+        "matched_control_residual": 0.08948581726415537,
+        "excess_residual": 0.15926079018847566,
+        "leak_rate_25": 0.28983573541746416,
+        "leak_rate_50": 0.2307761735833463,
+        "leak_rate_75": 0.17012661637223503
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 0,
+      "history_frames": 5,
+      "model": "DA V2-Small",
+      "valid_frames": 12,
+      "frames": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "total_revealed_px": 4521,
+      "equal_frame_means": {
+        "revealed_residual": 0.17288986407220364,
+        "matched_control_residual": 0.06790450812896388,
+        "excess_residual": 0.10498535594323975,
+        "leak_rate_25": 0.20521961534369348,
+        "leak_rate_50": 0.15189569223749863,
+        "leak_rate_75": 0.1086740057352485
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 0,
+      "history_frames": 5,
+      "model": "VDA-Small",
+      "valid_frames": 12,
+      "frames": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "total_revealed_px": 4521,
+      "equal_frame_means": {
+        "revealed_residual": 0.18425084309031567,
+        "matched_control_residual": 0.06409406915847016,
+        "excess_residual": 0.1201567739318455,
+        "leak_rate_25": 0.21491034969198497,
+        "leak_rate_50": 0.16985976412373685,
+        "leak_rate_75": 0.1323284931485687
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 1,
+      "history_frames": 1,
+      "model": "DA V2-Small",
+      "valid_frames": 13,
+      "frames": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        44
+      ],
+      "total_revealed_px": 504,
+      "equal_frame_means": {
+        "revealed_residual": 0.0779004564974457,
+        "matched_control_residual": 0.009439308983864666,
+        "excess_residual": 0.06846114751358104,
+        "leak_rate_25": 0.10485105266042478,
+        "leak_rate_50": 0.07240182647227428,
+        "leak_rate_75": 0.03307025176934679
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 1,
+      "history_frames": 1,
+      "model": "VDA-Small",
+      "valid_frames": 13,
+      "frames": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        44
+      ],
+      "total_revealed_px": 504,
+      "equal_frame_means": {
+        "revealed_residual": 0.09108224095185645,
+        "matched_control_residual": 0.006924056384761836,
+        "excess_residual": 0.08415818456709462,
+        "leak_rate_25": 0.13153144476634882,
+        "leak_rate_50": 0.0960799873918145,
+        "leak_rate_75": 0.04187132249349444
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 1,
+      "history_frames": 3,
+      "model": "DA V2-Small",
+      "valid_frames": 13,
+      "frames": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        44
+      ],
+      "total_revealed_px": 2067,
+      "equal_frame_means": {
+        "revealed_residual": 0.03893439711618367,
+        "matched_control_residual": 0.0018659001682887534,
+        "excess_residual": 0.037068496947894915,
+        "leak_rate_25": 0.055583087961464765,
+        "leak_rate_50": 0.042732603131428785,
+        "leak_rate_75": 0.011292604910189491
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 1,
+      "history_frames": 3,
+      "model": "VDA-Small",
+      "valid_frames": 13,
+      "frames": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        44
+      ],
+      "total_revealed_px": 2067,
+      "equal_frame_means": {
+        "revealed_residual": 0.046049224042620227,
+        "matched_control_residual": 0.0007439156259480325,
+        "excess_residual": 0.04530530841667219,
+        "leak_rate_25": 0.0626457764855889,
+        "leak_rate_50": 0.05032048850161909,
+        "leak_rate_75": 0.020299445118762992
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 1,
+      "history_frames": 5,
+      "model": "DA V2-Small",
+      "valid_frames": 12,
+      "frames": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "total_revealed_px": 2009,
+      "equal_frame_means": {
+        "revealed_residual": 0.018121223729394842,
+        "matched_control_residual": 0.004377967897148745,
+        "excess_residual": 0.013743255832246096,
+        "leak_rate_25": 0.022410086307980106,
+        "leak_rate_50": 0.013026180188960684,
+        "leak_rate_75": 0.0076713737112643005
+      }
+    },
+    {
+      "case": "28_44",
+      "erosion_px": 1,
+      "history_frames": 5,
+      "model": "VDA-Small",
+      "valid_frames": 12,
+      "frames": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "total_revealed_px": 2009,
+      "equal_frame_means": {
+        "revealed_residual": 0.02271406340878457,
+        "matched_control_residual": 0.004101826502933287,
+        "excess_residual": 0.018612236905851277,
+        "leak_rate_25": 0.028557474744462352,
+        "leak_rate_50": 0.019390512349251553,
+        "leak_rate_75": 0.01455696471150459
+      }
+    }
+  ],
+  "synthetic_positive_controls": [
+    {
+      "case": "06_17",
+      "frame": 9,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "06_17",
+      "frame": 10,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "06_17",
+      "frame": 11,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "06_17",
+      "frame": 12,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "06_17",
+      "frame": 13,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "06_17",
+      "frame": 14,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "06_17",
+      "frame": 15,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "06_17",
+      "frame": 16,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "06_17",
+      "frame": 17,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 31,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 32,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 33,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 34,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 35,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 36,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 37,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 38,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 39,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 41,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 42,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 43,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    },
+    {
+      "case": "28_44",
+      "frame": 44,
+      "clean_excess": 0.0,
+      "synthetic_50pct_stale_excess": 0.5
+    }
+  ],
+  "caveats": [
+    "RGB heuristic support is not semantic or depth ground truth",
+    "A residual can be edge blur, spatial spill, or ghosting; it does not establish temporal causation",
+    "Persistent-sky controls match distance only, not all edge orientation/appearance",
+    "No inference that lower residual means overall depth accuracy or all artifacts are better",
+    "Small regions, correlated pixels/frames; no statistical significance claim"
+  ]
+}

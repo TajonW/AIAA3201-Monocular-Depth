@@ -1,0 +1,98 @@
+{
+  "source_frames": [
+    6,
+    17
+  ],
+  "candidate_count": 24,
+  "surviving_prefix_counts": [
+    {
+      "frame": 6,
+      "count": 24
+    },
+    {
+      "frame": 7,
+      "count": 16
+    },
+    {
+      "frame": 8,
+      "count": 16
+    },
+    {
+      "frame": 9,
+      "count": 16
+    },
+    {
+      "frame": 10,
+      "count": 15
+    },
+    {
+      "frame": 11,
+      "count": 14
+    },
+    {
+      "frame": 12,
+      "count": 13
+    },
+    {
+      "frame": 13,
+      "count": 11
+    },
+    {
+      "frame": 14,
+      "count": 11
+    },
+    {
+      "frame": 15,
+      "count": 11
+    },
+    {
+      "frame": 16,
+      "count": 8
+    },
+    {
+      "frame": 17,
+      "count": 8
+    }
+  ],
+  "full_window_complete_tracks": 8,
+  "analyzed_frames": [
+    6,
+    17
+  ],
+  "analyzed_frame_count": 12,
+  "analyzed_track_count": 8,
+  "feature_ids": [
+    4,
+    7,
+    8,
+    10,
+    11,
+    16,
+    18,
+    20
+  ],
+  "selection": "All RGB tracks passing the unchanged checks over the entire requested 6-17 interval; no shortened interval or depth-based selection",
+  "aggregates": "Median across all retained tracks of each track-level statistic",
+  "metrics": {
+    "DA V2-Small": {
+      "display_range": 0.0700320154428482,
+      "median_abs_step": 0.016488835215568542,
+      "mean_abs_step": 0.01871333203532479
+    },
+    "VDA-Small": {
+      "display_range": 0.03225944936275482,
+      "median_abs_step": 0.0034673064947128296,
+      "mean_abs_step": 0.003794252872467041
+    }
+  },
+  "vda_smaller_track_counts": {
+    "display_range": 8,
+    "median_abs_step": 8,
+    "mean_abs_step": 8
+  },
+  "max_fb_px": 0.16931571066379547,
+  "median_fb_px": 0.004705196479335427,
+  "max_patch_error": 18.275693893432617,
+  "units": "Fraction of each method's unchanged original full-clip display range; not meters",
+  "limitations": "Small RGB feature sample on one moving vehicle, only tracks surviving the requested interval; arbitrary relative outputs and real motion/depth changes; not GT flicker error, accuracy, significance test, or temporal-module ablation"
+}

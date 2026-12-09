@@ -1,0 +1,5 @@
+source,max_leaf_nodes,images,boundary_absrel,selected
+semantic,7,120,0.16788426654178645,False
+semantic,15,120,0.1678802505678551,True
+instance,7,120,0.1677881732295091,False
+instance,15,120,0.16778373932377724,True

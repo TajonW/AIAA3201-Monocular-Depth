@@ -1,0 +1,20 @@
+[
+  {
+    "matlab_index": 435,
+    "case": "improvement",
+    "method": "learned_no_confidence",
+    "boundary_absrel_delta": -0.0254053050251426,
+    "center_row": 288,
+    "center_col": 446,
+    "figure": "nyu_0435_improvement.png"
+  },
+  {
+    "matlab_index": 297,
+    "case": "regression",
+    "method": "learned_no_confidence",
+    "boundary_absrel_delta": 0.0068243927252142345,
+    "center_row": 470,
+    "center_col": 214,
+    "figure": "nyu_0297_regression.png"
+  }
+]
