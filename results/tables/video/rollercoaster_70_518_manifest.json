@@ -22,7 +22,6 @@
     "518"
   ],
   "python": "3.11.18 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 18:13:29) [MSC v.1942 64 bit (AMD64)]",
-  "executable": "C:\\Users\\13822\\anaconda3\\envs\\cv_project\\python.exe",
   "official_git_commit": "4f5ae23172ba60fd7bc11ef671cca678842c7072",
   "official_tracked_files_dirty": false,
   "official_code_sha256": {
@@ -83,6 +82,5 @@
   ],
   "fp16_policy": "Official CUDA autocast; FP32 weights and returned arrays",
   "colormap_adaptation": "Project save_video uses matplotlib.colormaps['inferno'].colors; unchanged official 255-index lookup",
-  "ffmpeg_executable": "C:\\Users\\13822\\anaconda3\\envs\\cv_project\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
   "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev"
 }

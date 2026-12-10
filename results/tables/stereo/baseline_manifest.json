@@ -8,7 +8,6 @@
     "baseline"
   ],
   "python": "3.11.18 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 18:13:29) [MSC v.1942 64 bit (AMD64)]",
-  "executable": "C:\\Users\\13822\\anaconda3\\envs\\cv_project\\python.exe",
   "os": "Windows-10-10.0.26200-SP0",
   "cpu": "Intel(R) Core(TM) i9-14900HX",
   "opencv_threads": 1,

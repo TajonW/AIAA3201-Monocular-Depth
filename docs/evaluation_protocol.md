@@ -33,3 +33,5 @@ The same-class instance boundary metric intersects the ground-truth depth bounda
 | OneFormer Swin-Tiny on ADE20K | `05f2812b1eccf9909b3897777450f8d68148cafc` |
 
 The [NYU CUDA manifest](../results/tables/metric/nyu_test654_manifest.json) records the processed data, software, preprocessing and hardware. The [calibration notes](scale_calibration.md) identify the separate CPU baseline. The curated source was assembled from the team's [integration commit](https://github.com/TajonW/CV-monocular-depth-project/tree/786a638c3d3bf684607a4cc8013d2acc7a67faff) and its local follow-up analyses.
+
+Published historical manifests omit local Python and FFmpeg executable locations. Checksums for original run manifests refer to their original bytes under the outputs directory. The published records retain the software versions and the recorded input and output hashes.

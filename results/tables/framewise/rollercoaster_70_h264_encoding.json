@@ -5,8 +5,7 @@
   "fps": 24,
   "frames": 70,
   "source": "lossless per-frame comparison PNGs; no re-inference, resampling, repetition or resizing",
-  "command": [
-    "C:\\Users\\13822\\anaconda3\\envs\\lab02\\Library\\bin\\ffmpeg.exe",
+  "ffmpeg_arguments": [
     "-hide_banner",
     "-loglevel",
     "warning",

@@ -132,23 +132,12 @@
   "inference_performed": false,
   "original_results_unchanged": true,
   "protected_existing_vehicle_files_sha256": {
-    "results\\figures\\video_analysis\\vehicle_28_44_zoom_keyframes.png": "b1473a211f8d230ef3186619b0e48d71647586975563fe8c4bdd91445669f96d",
-    "results\\figures\\video_analysis\\vehicle_28_44_zoom_roi_context.png": "e9dd9373bf676ca8baabea5882c4cb25360b00b7c589905a10d880799396c1f5",
     "results\\figures\\video_analysis\\vehicle_34_39.png": "ebbae8ebfe82cb4e41a7145abe89ed2fe39a36c323046f4dae70cc3de363910c",
     "results\\figures\\video_analysis\\vehicle_track_06_17.png": "644d47c6e40d9cfde377c47c87ecd9ba2c25d70e7cba03be638d85fe3450e6bc",
-    "results\\figures\\video_analysis\\vehicle_track_diagnostic.png": "b0582a0eea00927f015fccd552974c2ef18c08b21315c222fec809e80f517b46",
-    "results\\tables\\video_analysis\\vehicle_28_44_zoom_manifest.json": "62cb3e1c6fef10f67e2063c8d989285b265ac196f5d9c518d5556a251706e411",
     "results\\tables\\video_analysis\\vehicle_track_06_17_manifest.json": "dd8ed2bb2be29da70f3a95f065081d952cb2012d868631de5ce7a91b0b1aff8c",
     "results\\tables\\video_analysis\\vehicle_track_06_17_per_track_metrics.csv": "1995d498bd868e9be6087f2ebc8ff5b6668c07a9e44bd7b03de7ad7e364e108f",
     "results\\tables\\video_analysis\\vehicle_track_06_17_rgb_tracking_audit.csv": "c11ff81387b3022060db4ce10e518dc306319e9f6849ba95347dfc65dfa28e3e",
     "results\\tables\\video_analysis\\vehicle_track_06_17_samples.csv": "c80be0987a12a4517334896e1c20ea31f51eb1a8199857db27f2066269c23ff8",
-    "results\\tables\\video_analysis\\vehicle_track_06_17_summary.json": "a9d667ae9ef0b37af4b4de846c7f96d0c01facd4de05d00f4c3502e95d5ba681",
-    "results\\tables\\video_analysis\\vehicle_track_diagnostic_manifest.json": "4e8712dee76cab2186f7737dd40a58734eb9aa2ec1f4fedbc7156c33fdee7639",
-    "results\\tables\\video_analysis\\vehicle_track_diagnostic_per_track_metrics.csv": "6c41c460938b747f7829c1eaa6ca62d09aa66c040c113a7e3304784b76298ba2",
-    "results\\tables\\video_analysis\\vehicle_track_diagnostic_rgb_tracking_audit.csv": "8b2423f30a9fd41e7ebc78a04cc2dad0f2f1baf024040d87517bb16e7b5743ed",
-    "results\\tables\\video_analysis\\vehicle_track_diagnostic_samples.csv": "c270858801ddd26bbe9b770ccc6f06f1260db5454c2ae6f35d6df448ca3e2734",
-    "results\\tables\\video_analysis\\vehicle_track_diagnostic_summary.json": "d29e134f7bedc0b9f4448e74d428b2434d8015983f4de5194648aaa692f2aaa3",
-    "results\\videos\\vehicle_28_44_zoom_original_24fps.mp4": "2dbf855ce187e61ee318cd805572c4fd001f605e7b6c2d888b63857d10f12fa4",
-    "results\\videos\\vehicle_28_44_zoom_review_4x_slower.mp4": "02cc19a1a5e31f74edb5556cf37900bde68c32c510016525fc8341ccd459d607"
+    "results\\tables\\video_analysis\\vehicle_track_06_17_summary.json": "a9d667ae9ef0b37af4b4de846c7f96d0c01facd4de05d00f4c3502e95d5ba681"
   }
 }

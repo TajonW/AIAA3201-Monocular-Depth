@@ -297,7 +297,6 @@
     "imageio": "2.38.1",
     "imageio-ffmpeg": "0.8.1"
   },
-  "ffmpeg_executable": "C:\\Users\\13822\\anaconda3\\envs\\cv_project\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
   "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev",
   "inference_performed": false,
   "metric_scale_shared": false

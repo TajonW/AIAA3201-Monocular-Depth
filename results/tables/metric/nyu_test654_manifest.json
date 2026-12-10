@@ -17,7 +17,6 @@
     "opencv_threads": 1
   },
   "python": "3.11.18 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 18:13:29) [MSC v.1942 64 bit (AMD64)]",
-  "executable": "C:\\Users\\13822\\anaconda3\\envs\\cv_project\\python.exe",
   "seed": 0,
   "official_source": {
     "repository": "https://github.com/lpiccinelli-eth/UniDepth",
