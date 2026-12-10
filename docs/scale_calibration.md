@@ -55,3 +55,15 @@ $nyuRoot = 'path/to/nyu-data-checkout'
 python -m scripts.run_smith_scale_direction_c --previous results/tables/part3_smith/nyu_dev_optimization_v1 --cache-root $cacheRoot --old-clone $nyuRoot --output outputs/frozen_gate_replay
 python -m scripts.verify_smith_scale_direction_c --run outputs/frozen_gate_replay --previous results/tables/part3_smith/nyu_dev_optimization_v1 --cache-root $cacheRoot --old-clone $nyuRoot
 ~~~
+
+## Reproduce the application
+
+The [NYU #435 background-blur figure](../results/figures/direction_c/background_blur_scale_calibrated_refinement_nyu_0435.png) uses a single cached CPU FP32 test prediction and the matching NYU RGB. The two panels compare raw depth with the same depth scaled by 0.94 and refined by the released seven-feature RGB selector at the 50% update budget. The zero-based focus pixel is (342, 341), with an 11×11 median patch. Both renderings use a 0.12 m blur delay, a 0.75 m blend ramp, and a Gaussian sigma of 6 px. This illustration does not score any test images.
+
+Use the learned-refinement environment and point the renderer at an existing CPU test run. The command reads only `predictions/nyu_0434.npy` for this figure.
+
+```powershell
+python -m scripts.render_scale_calibrated_blur --data-dir data/nyu --prediction-run outputs/cpu/nyu_test --output outputs/application/background_blur_nyu_0435.png
+```
+
+For the published pixel values, use the original prediction whose SHA-256 is recorded for MATLAB ID 435 in the [test cache manifest](../results/tables/part3_smith/nyu_test654_fixed094_v1/prediction_manifest.csv). The renderer reports a cache hash mismatch if fresh CPU inference changes the input. The published PNG embeds the input and selector hashes, focus distances, and blur settings.
