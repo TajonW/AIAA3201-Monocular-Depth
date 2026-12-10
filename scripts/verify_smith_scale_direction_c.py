@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import io
@@ -54,6 +55,20 @@ def check_provenance(out, previous):
     config = read(out / "frozen_config.json")
     require(config["scale"] == .94 and config["direction_c_filter"] ==
             {"radius": 4, "epsilon": .0001, "alpha": .5}, "Unexpected frozen policy")
+    selector = config["learned_selector"]
+    expected = ROOT / "models/learned_gate"
+    gate = read(expected / "frozen_config.json")
+    require(config["arms"] == dict(A="raw", B="scale", C="learned_no_confidence", D="scale_then_learned_no_confidence")
+            and selector["method"] == "learned_no_confidence"
+            and selector["weight_path"] == "models/learned_gate/learned_no_confidence.joblib"
+            and selector["config_path"] == "models/learned_gate/frozen_config.json"
+            and selector["training_images"] == 600
+            and selector["weight_sha256"] == gate["model_sha256"]["learned_no_confidence"]
+            and selector["weight_sha256"] == sha(expected / "learned_no_confidence.joblib")
+            and selector["config_sha256"] == sha(expected / "frozen_config.json")
+            and selector["update_fraction"] == gate["config"]["update_fraction"] == .5
+            and selector["ramp_fraction"] == gate["config"]["ramp_fraction"] == .1,
+            "Frozen learned selector identity or budget differs")
     for name, digest in config["input_sha256"].items():
         require(sha(previous / name) == digest, f"Frozen input file changed: {name}")
     for name, digest in config["direction_c_source_sha256"].items():
@@ -67,6 +82,10 @@ def check_provenance(out, previous):
     require(len(cache) == len(cache_ids) == len(selected) == 270 and cache_ids == set(selected)
             and len(development) == 795, "Development IDs or prediction manifest differ")
     historical = read(historic)
+    training = {i + 1 for key in ("inner_training_indices", "inner_validation_indices")
+                for i in gate["selection"][key]}
+    require(len(training) == 600 and training == {i+1 for i in historical["tuning_indices_zero_based"]},
+            "Frozen selector training split differs from the overlap record")
     saved_overlap = read(out / "direction_c_overlap.json")
     overlap_rows = {(r["cohort"], int(r["matlab_id"])): r for r in table(out / "overlap_by_image.csv")}
     require(len(overlap_rows) == 270, "Overlap coverage differs")
@@ -193,17 +212,32 @@ def csv_aggregate(out, previous, config, selected):
         for a in ARMS:
             for m in METRICS:
                 close(cases[name]["arms"][a][m], float(per_image[i][a][m]))
+    overlap = read(out / "direction_c_overlap.json")
+    summary = read(out / "summary.json")["gate_image_holdout"]
+    holdout = {}
+    for group in ("cv", "final"):
+        ids = overlap[group]["validation"]["matlab_ids"]
+        deltas = [float(per_image[i]["D"]["boundary_absrel"]) - float(per_image[i]["B"]["boundary_absrel"])
+                  for i in ids if per_image[i]["D"]["boundary_absrel"]]
+        record = summary[group]
+        require(record["images"] == len(ids) and record["c_training_images"] == overlap[group]["tuning"]["images"],
+                "Gate training overlap summary differs")
+        close(record["boundary_absrel_delta_d_minus_b"], mean(deltas))
+        holdout[group] = record
     return per_image, dict(arm_rows=1080, ab_reference_rows=540, prior_max_difference=baseline_error,
                            cohort_metric_rows=40, paired_summary_rows=50, scene_rows=observed_scene_rows,
-                           dir_c_overlap_and_cases_recomputed=True, selected_comparisons=recovered)
+                           dir_c_overlap_and_cases_recomputed=True, selected_comparisons=recovered,
+                           gate_image_holdout=holdout)
 
 
-def raw_verify(out, old, development, cache, scores):
+def raw_verify(out, old, development, cache, scores, cache_root=ROOT, workers=1):
     import cv2
     import h5py
     from scipy.io import loadmat
     from scipy.ndimage import maximum_filter
-    from src.improvement.edge_refinement import guided_filter, mix, prediction_boundary_weights
+    from threadpoolctl import threadpool_limits
+    from scripts.run_smith_scale_direction_c import learned, load_fusion_gate
+    from src.improvement.learned_gate import gradient
 
     cv2.setNumThreads(1)
     train = loadmat(old / "data/nyu/splits.mat", variable_names=["trainNdxs"])
@@ -211,59 +245,68 @@ def raw_verify(out, old, development, cache, scores):
     worst = {a: {m: 0.0 for m in METRICS} for a in ARMS}
     order_diagnostic = {int(r["matlab_id"]): r for r in table(out / "order_diagnostic.csv")}
     require(order_diagnostic.keys() == scores.keys(), "Order diagnostic coverage differs")
+    model, gate = load_fusion_gate()
+
+    def verify_image(r, f):
+
+        i = int(r["matlab_id"])
+        path = cache_root / r["path"]
+        require(path.name == f"nyu_{i-1:04d}.npy" and "test654" not in str(path).lower(), "Unexpected cache path")
+        blob = path.read_bytes()
+        require(hashlib.sha256(blob).hexdigest() == r["sha256"], f"CPU map hash differs at {i}")
+        raw = np.load(io.BytesIO(blob), allow_pickle=False)
+        require(raw.shape == (480, 640) and raw.dtype == np.float32 and np.isfinite(raw).all()
+                and raw.min() > 0, f"Bad raw map at {i}")
+        rgb = np.ascontiguousarray(f["images"][i-1].transpose(2, 1, 0))
+        gt = f["depths"][i-1][41:601, 45:471].T.astype("f8")
+        valid = np.isfinite(gt) & (gt > .001) & (gt < 10)
+        edge = np.zeros_like(valid)
+        for axis in (0, 1):
+            z, mask, seeds = (np.moveaxis(a, axis, 0) for a in (gt, valid, edge))
+            hit = (mask[:-1] & mask[1:]) & (np.maximum(z[:-1], z[1:]) > 1.10 * np.minimum(z[:-1], z[1:]))
+            seeds[:-1] |= hit
+            seeds[1:] |= hit
+        inside = maximum_filter(edge, size=7, mode="constant") & valid
+        band = inside[valid]
+        sig = hashlib.sha256(np.packbits(valid).tobytes() + np.packbits(band).tobytes()).hexdigest()
+        truth = gt[valid]
+        guide = cv2.cvtColor(rgb.astype(np.float32) / 255, cv2.COLOR_RGB2GRAY)
+        scaled = raw.astype(np.float64) * 0.94
+        guide_gradient = gradient(guide)
+        c, pc = learned(raw, guide, guide_gradient, model, gate)
+        d, pd = learned(scaled, guide, guide_gradient, model, gate)
+        order = order_diagnostic[i]
+        change = np.abs(d - c.astype(np.float64) * .94)
+        require(int(order["different_weight_pixels"]) == np.count_nonzero(pc != pd)
+                and int(order["different_support_pixels"]) == np.count_nonzero((pc > 0) != (pd > 0)),
+                "Order diagnosis counts differ")
+        close([float(order["max_depth_delta_m"]), float(order["mean_depth_delta_m"])],
+              [change.max(), change.mean()])
+        errors = []
+        for arm, p in zip(ARMS, (raw, scaled, c, d), strict=True):
+            rec = scores[i][arm]
+            z = p[45:471, 41:601][valid].astype(np.float64)
+            clipped = np.maximum(.001, np.minimum(10.0, z))
+            signed = clipped - truth
+            error = np.abs(signed) / truth
+            ratio = clipped / truth
+            values = (error.mean(), np.sqrt(np.mean(signed**2)), ((ratio > .8) & (ratio < 1.25)).mean(),
+                      error[band].mean() if band.any() else None, error[~band].mean() if (~band).any() else None)
+            require((len(truth), int(band.sum()), int((~band).sum())) == tuple(int(rec[k]) for k in COUNTS)
+                    and int(rec["pred_clipped_low"]) == (z < .001).sum()
+                    and int(rec["pred_clipped_high"]) == (z > 10).sum()
+                    and rec["gt_mask_sha256"] == sig, f"Raw GT mask differs at {i} {arm}")
+            for m, value in zip(METRICS, values, strict=True):
+                if value is not None:
+                    close(float(rec[m]), float(value))
+                    errors.append((arm, m, abs(float(rec[m]) - float(value))))
+        return errors
+
     with h5py.File(old / "data/nyu/nyu_depth_v2_labeled.mat", "r") as f:
-        for r in cache:
-            i = int(r["matlab_id"])
-            path = Path(r["path"])
-            require(path.name == f"nyu_{i-1:04d}.npy" and "test654" not in str(path).lower(), "Unexpected cache path")
-            blob = path.read_bytes()
-            require(hashlib.sha256(blob).hexdigest() == r["sha256"], f"CPU map hash differs at {i}")
-            raw = np.load(io.BytesIO(blob), allow_pickle=False)
-            require(raw.shape == (480, 640) and raw.dtype == np.float32 and np.isfinite(raw).all()
-                    and raw.min() > 0, f"Bad raw map at {i}")
-            rgb = np.ascontiguousarray(f["images"][i-1].transpose(2, 1, 0))
-            gt = f["depths"][i-1][41:601, 45:471].T.astype("f8")
-            valid = np.isfinite(gt) & (gt > .001) & (gt < 10)
-            edge = np.zeros_like(valid)
-            for axis in (0, 1):
-                z, mask, seeds = (np.moveaxis(a, axis, 0) for a in (gt, valid, edge))
-                hit = (mask[:-1] & mask[1:]) & (np.maximum(z[:-1], z[1:]) > 1.10 * np.minimum(z[:-1], z[1:]))
-                seeds[:-1] |= hit
-                seeds[1:] |= hit
-            inside = maximum_filter(edge, size=7, mode="constant") & valid
-            band = inside[valid]
-            sig = hashlib.sha256(np.packbits(valid).tobytes() + np.packbits(band).tobytes()).hexdigest()
-            truth = gt[valid]
-            guide = cv2.cvtColor(rgb.astype(np.float32) / 255, cv2.COLOR_RGB2GRAY)
-            scaled = raw.astype(np.float64) * 0.94
-            pc = prediction_boundary_weights(raw, 4, .05, 3)
-            pd = prediction_boundary_weights(scaled, 4, .05, 3)
-            c = mix(raw, guided_filter(guide, raw, 4, .0001), .5, pc)
-            d = mix(scaled, guided_filter(guide, scaled, 4, .0001), .5, pd)
-            order = order_diagnostic[i]
-            change = np.abs(d - c.astype(np.float64) * .94)
-            require(int(order["different_weight_pixels"]) == np.count_nonzero(pc != pd)
-                    and int(order["different_support_pixels"]) == np.count_nonzero((pc > 0) != (pd > 0)),
-                    "Order diagnosis counts differ")
-            close([float(order["max_depth_delta_m"]), float(order["mean_depth_delta_m"])],
-                  [change.max(), change.mean()])
-            for arm, p in zip(ARMS, (raw, scaled, c, d), strict=True):
-                rec = scores[i][arm]
-                z = p[45:471, 41:601][valid].astype(np.float64)
-                clipped = np.maximum(.001, np.minimum(10.0, z))
-                signed = clipped - truth
-                error = np.abs(signed) / truth
-                ratio = clipped / truth
-                values = (error.mean(), np.sqrt(np.mean(signed**2)), ((ratio > .8) & (ratio < 1.25)).mean(),
-                          error[band].mean() if band.any() else None, error[~band].mean() if (~band).any() else None)
-                require((len(truth), int(band.sum()), int((~band).sum())) == tuple(int(rec[k]) for k in COUNTS)
-                        and int(rec["pred_clipped_low"]) == (z < .001).sum()
-                        and int(rec["pred_clipped_high"]) == (z > 10).sum()
-                        and rec["gt_mask_sha256"] == sig, f"Raw GT mask differs at {i} {arm}")
-                for m, value in zip(METRICS, values, strict=True):
-                    if value is not None:
-                        close(float(rec[m]), float(value))
-                        worst[arm][m] = max(worst[arm][m], abs(float(rec[m]) - float(value)))
+        with threadpool_limits(limits=1), ThreadPoolExecutor(max_workers=workers) as pool:
+            for errors in pool.map(lambda r: verify_image(r, f), cache):
+                for arm, metric, error in errors:
+                    worst[arm][metric] = max(worst[arm][metric], error)
     return dict(distinct_input_maps=len(cache), raw_arm_rows=4*len(cache), all_map_hashes_verified=True,
                 independent_gt_masks=True, order_diagnostic_recomputed=True, max_metric_difference=worst)
 
@@ -273,13 +316,16 @@ def main():
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--previous", required=True, type=Path)
     parser.add_argument("--old-clone", type=Path)
+    parser.add_argument("--cache-root", type=Path, default=ROOT, help="Root of the archived relative CPU cache paths")
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     start = perf_counter()
     config, development, selected, cache = check_provenance(args.run, args.previous)
     scores, csv = csv_aggregate(args.run, args.previous, config, selected)
     receipt = dict(status="passed", csv_recomputation=csv)
     if args.old_clone:
-        receipt["raw_recomputation"] = raw_verify(args.run, args.old_clone, development, cache, scores)
+        receipt["raw_recomputation"] = raw_verify(
+            args.run, args.old_clone, development, cache, scores, args.cache_root, args.workers)
     receipt["seconds"] = perf_counter() - start
     if args.old_clone:
         with (args.run / "verification.json").open("x", encoding="utf-8") as stream:

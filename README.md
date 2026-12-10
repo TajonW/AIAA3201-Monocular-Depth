@@ -2,7 +2,7 @@
 
 AIAA 3201 Computer Vision · Tingzhi WANG and Dongyou LI
 
-We establish stereo, single-image metric-depth, and relative video-depth baselines. The main experiment learns where to apply local RGB-guided depth updates. A supplementary experiment calibrates the global metric scale and measures its interaction with the original local RGB refinement.
+We establish stereo, single-image metric-depth, and relative video-depth baselines. The main experiment learns where to apply local RGB-guided depth updates. A supplementary experiment calibrates the global metric scale and measures its interaction with the released learned RGB selector.
 
 ## Results at a glance
 
@@ -13,7 +13,7 @@ We establish stereo, single-image metric-depth, and relative video-depth baselin
 | DA V2-Small vs. VDA-Small | Same 70 source frames, 8 RGB tracks over frames 6–17 | Median maximum adjacent-frame change 0.04142 vs. 0.00800 in model-normalized units |
 | Learned selection | 654 NYU test images, same L1 update budget as the uniform control | Boundary AbsRel 0.169296 → 0.166498 |
 | Fixed scale 0.94 | 654 NYU test images, separate CPU FP32 baseline | AbsRel 0.114609 → 0.101601 |
-| Scale calibration with local RGB refinement | NYU development cohorts of 240 and 30 images | Adding local refinement after calibration decreased boundary AbsRel by 0.001477 and 0.001437, respectively |
+| Scale calibration with the frozen learned RGB selector | NYU development cohorts of 240 and 30 images, with selector training overlap | Boundary AbsRel after scale calibration decreased from 0.148509 to 0.146329 and from 0.163027 to 0.159518, respectively |
 
 [Stereo results](results/tables/stereo/summary.json) · [NYU results](results/tables/metric/nyu_test654_summary.json) · [Learned refinement](results/tables/direction_c_learned_gate/README.md) · [Scale experiments](docs/scale_calibration.md)
 
@@ -155,7 +155,7 @@ The `development` stage trains and validates without scoring official test image
 
 ## 5. Replay the scale experiments and the application
 
-Direction B fits a fixed 0.94 multiplier on 60 NYU development images. The CPU FP32 test and the two combined development cohorts use the same prediction within each paired comparison. The combined experiment applies scale calibration followed by the original local RGB refinement. [CPU inference, scale fit and evaluation commands](docs/scale_calibration.md)
+Direction B fits a fixed 0.94 multiplier on 60 NYU development images. The CPU FP32 test and the two combined development cohorts use the same prediction within each paired comparison. The combined experiment applies scale calibration followed by the released no-confidence learned RGB selector. The two development cohorts include 153 and 28 selector training images, respectively. The scale notes report the image-disjoint subset. [CPU inference, scale fit and evaluation commands](docs/scale_calibration.md)
 
 ```powershell
 # Verify the published tables, splits and paired aggregates from the repository alone.
@@ -165,7 +165,7 @@ python -m scripts.verify_part3_smith_snapshot
 python -m scripts.render_scale_calibrated_blur
 ```
 
-The application keeps the same focus pixel and blur parameters for both inputs. The effect uses the prediction at that pixel as its focus distance. The largest RGB changes are along the sofa boundary.
+The application figure illustrates the original local RGB refinement after scale calibration. The application keeps the same focus pixel and blur parameters for both inputs. The effect uses the prediction at that pixel as its focus distance. The largest RGB changes are along the sofa boundary.
 
 ## Representative visuals
 

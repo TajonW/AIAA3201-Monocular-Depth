@@ -1,8 +1,19 @@
-# Fixed scale calibration and local RGB refinement
+# Fixed scale calibration and learned RGB refinement
 
-The archived Direction B experiment uses the CPU FP32 UniDepthV2 ViT-S baseline. A 60-image development subset selects scale 0.94 by mean image-level AbsRel. The fixed-scale test uses 654 official test images. The combination compares raw, scale only, local RGB only, and scale followed by local RGB, using the recorded 240-image and 30-image development cohorts. Only the raw prediction and RGB guide are used to generate adjusted depth maps. The published full-image and boundary scores are linked below.
+The archived Direction B experiment uses the CPU FP32 UniDepthV2 ViT-S baseline. A 60-image development subset selects scale 0.94 by mean image-level AbsRel. The fixed-scale test uses 654 official test images. The combination compares raw depth, scale calibration, the frozen no-confidence learned RGB selector, and scale followed by that selector. It uses the same 240-image and 30-image CPU FP32 development cohorts. Both learned arms use the [released checkpoint](../models/learned_gate/learned_no_confidence.joblib) with 50% of the full local RGB update budget. The scaled arm recomputes its candidates and features after scaling.
 
 [Scale selection](../results/tables/part3_smith/nyu_dev_60x60_v1/tune_grid.csv) · [Official test summary](../results/tables/part3_smith/nyu_test654_fixed094_v1/summary.json) · [Four-arm results](../results/tables/part3_smith/nyu_dev_scale_direction_c_v1/by_cohort.csv) · [Combined protocol](../results/tables/part3_smith/nyu_dev_scale_direction_c_v1/frozen_config.json)
+
+## Combined development results
+
+| Cohort | Boundary AbsRel B | Boundary AbsRel B + learned C | Paired change | Selector training overlap |
+| --- | ---: | ---: | ---: | ---: |
+| 240 images | 0.148509 | 0.146329 | −0.002180 | 153 images |
+| 30 images | 0.163027 | 0.159518 | −0.003509 | 28 images |
+
+The full cohorts support paired development comparisons. On the 87 images in the 240-image cohort outside selector training, the paired boundary AbsRel drops by 0.002256 from scale alone. The 30-image cohort contains two images outside selector training. The image-disjoint subset may still share capture scenes with training. [Overlap by image](../results/tables/part3_smith/nyu_dev_scale_direction_c_v1/overlap_by_image.csv) · [Subset and run summary](../results/tables/part3_smith/nyu_dev_scale_direction_c_v1/summary.json)
+
+The boundary interaction, computed as (D − B) − (C − A), is +0.001652 and +0.001547 in the two cohorts. The selector still lowers boundary error after calibration, with a smaller gain than it has at the original scale. [Paired table](../results/tables/part3_smith/nyu_dev_scale_direction_c_v1/paired.csv)
 
 ## Verify the published tables
 
@@ -29,7 +40,18 @@ python -m scripts.generate_cpu_nyu_predictions --split test --model-repo externa
 
 python -m scripts.replay_scale_calibration fit --predictions outputs/cpu/nyu_development/predictions --output outputs/cpu/tune_grid.csv
 python -m scripts.replay_scale_calibration test --predictions outputs/cpu/nyu_test/predictions --output outputs/cpu/fixed_scale_test.csv
-python -m scripts.replay_scale_calibration combination --predictions outputs/cpu/nyu_development/predictions --output outputs/cpu/scale_with_local_rgb.csv
+# Run the combination with a Python environment that supports the released selector.
+# Install the default learned-refinement dependencies (including scikit-learn 1.8.0).
+python -m scripts.replay_scale_calibration combination --predictions outputs/cpu/nyu_development/predictions --output outputs/cpu/scale_with_learned_rgb.csv
 ```
 
-The portable scoring commands use the published split lists and original float precision for the four arms. The test replay uses the frozen scale from the repository. The fit replay reports the result on the 60 development images without changing the test configuration. Use the published tables for exact reported numbers if fresh inference differs across platforms. The receipt-based runners use [`run_scale_calibration.py`](../src/improvement/run_scale_calibration.py) and [`run_scene_holdout.py`](../src/improvement/run_scene_holdout.py). To verify historical source hashes with `scripts.verify_smith_fixed_nyu`, pass `--source-root` pointing to the original scoring checkout. See [the source experiment record](https://github.com/TajonW/CV-monocular-depth-project/blob/786a638c3d3bf684607a4cc8013d2acc7a67faff/docs/part3_smith_results.md) for the corresponding cache commands.
+The fit and test commands use the Python 3.10 CPU environment above. Run the combination from the learned-refinement environment in the main README with the same cached CPU predictions. The portable scoring commands use the published split lists and the documented float precision for the four arms. The test replay uses the frozen scale from the repository. The fit replay reports the result on the 60 development images without changing the test configuration. Use the published tables for exact reported numbers if fresh inference differs across platforms. The receipt-based runners use [`run_scale_calibration.py`](../src/improvement/run_scale_calibration.py) and [`run_scene_holdout.py`](../src/improvement/run_scene_holdout.py). To verify historical source hashes with `scripts.verify_smith_fixed_nyu`, pass `--source-root` pointing to the original scoring checkout. See [the source experiment record](https://github.com/TajonW/CV-monocular-depth-project/blob/786a638c3d3bf684607a4cc8013d2acc7a67faff/docs/part3_smith_results.md) for the corresponding cache commands.
+
+To reconstruct and independently verify the archived fusion tables from the original CPU development caches, use the original cache checkout root and the NYU data checkout.
+
+~~~powershell
+$cacheRoot = 'path/to/cache-checkout'
+$nyuRoot = 'path/to/nyu-data-checkout'
+python -m scripts.run_smith_scale_direction_c --previous results/tables/part3_smith/nyu_dev_optimization_v1 --cache-root $cacheRoot --old-clone $nyuRoot --output outputs/frozen_gate_replay
+python -m scripts.verify_smith_scale_direction_c --run outputs/frozen_gate_replay --previous results/tables/part3_smith/nyu_dev_optimization_v1 --cache-root $cacheRoot --old-clone $nyuRoot
+~~~

@@ -9,7 +9,8 @@ from statistics import mean
 import cv2
 import numpy as np
 
-from scripts.run_smith_scale_direction_c import local
+from scripts.run_smith_scale_direction_c import learned, load_fusion_gate
+from src.improvement.learned_gate import gradient
 from src.improvement.run_direction_c import ROOT, crop_masks, grayscale, read_json, write_rows
 from src.improvement.run_direction_c_rgb_agreement import all_scores
 from src.metric.data import NYU, load_splits
@@ -49,7 +50,7 @@ def fit_scale(dataset, directory, development):
     return rows, best
 
 
-def score(dataset, directory, indexed_roles, config, combined):
+def score(dataset, directory, indexed_roles, config, combined, selector=None):
     rows = []
     methods = ("A", "B", "C", "D") if combined else ("baseline", "calibrated")
     for index, role in indexed_roles:
@@ -59,7 +60,10 @@ def score(dataset, directory, indexed_roles, config, combined):
         maps = (raw, calibrated)
         if combined:
             guide = grayscale(rgb)
-            maps += (local(raw, guide)[0], local(calibrated, guide)[0])
+            rgb_gradient = gradient(guide)
+            model, gate = selector
+            maps += (learned(raw, guide, rgb_gradient, model, gate)[0],
+                     learned(calibrated, guide, rgb_gradient, model, gate)[0])
             masks = crop_masks(truth, config["direction_c_bands"])
         for method, depth in zip(methods, maps, strict=True):
             metrics = all_scores(depth, truth, *masks) if combined else evaluate_image(depth, truth)
@@ -99,7 +103,13 @@ def main():
                     raise ValueError("Expected the published 270 development images.")
             else:
                 indexed_roles = [(int(i), "official_test") for i in test]
-            rows, result = score(dataset, args.predictions, indexed_roles, config, combined)
+            if combined:
+                from threadpoolctl import threadpool_limits
+                selector = load_fusion_gate()
+                with threadpool_limits(limits=1):
+                    rows, result = score(dataset, args.predictions, indexed_roles, config, combined, selector)
+            else:
+                rows, result = score(dataset, args.predictions, indexed_roles, config, combined)
     finally:
         dataset.close()
     args.output.parent.mkdir(parents=True, exist_ok=True)

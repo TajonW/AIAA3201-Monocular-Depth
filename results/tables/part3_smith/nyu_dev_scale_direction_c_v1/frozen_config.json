@@ -3,8 +3,8 @@
   "arms": {
     "A": "raw",
     "B": "scale",
-    "C": "local_gray",
-    "D": "scale_then_local_gray"
+    "C": "learned_no_confidence",
+    "D": "scale_then_learned_no_confidence"
   },
   "direction_c_filter": {
     "radius": 4,
@@ -18,13 +18,25 @@
     "gt_jump_ratio": 1.1,
     "gt_expansion": 3
   },
+  "learned_selector": {
+    "method": "learned_no_confidence",
+    "weight_path": "models/learned_gate/learned_no_confidence.joblib",
+    "weight_sha256": "36a6bc6163ea0c7ee4afe8ef9d59010208cd7fde9f7a1872cbc781d6cbfea767",
+    "config_path": "models/learned_gate/frozen_config.json",
+    "config_sha256": "53fb2fb810dafabd4d98dba5015ef3d1519c76804ac57797bd960ffad56948d7",
+    "training_images": 600,
+    "update_fraction": 0.5,
+    "ramp_fraction": 0.1
+  },
   "direction_c_source_sha256": {
     "configs/direction_c.yaml": "cba3e0c48e43dc478bbe2ee5cb290810cbd4baa63764436facbf990442ecc7a5",
     "configs/metric.yaml": "e40afd6c56934241221659f82dd50f9fce0c8b1c427ff44354b49497f8dd6950",
     "src/improvement/run_direction_c.py": "cf8ab330ca77d243745149b8e36c0a81e56c9140d9bd38d67b26e9cbd7b65560",
     "src/improvement/edge_refinement.py": "2bcb4936effdb9282bc71e781ab55edf4ea7d75afa8de012d5393d0e3132b390",
     "src/metric/metrics.py": "c93d407df0e1ab717fd0324af3a58b5c1d35b009b1c1fef7195a625ad49de1cf",
-    "src/metric/data.py": "cacdf39ce28a874ec3bcc9973a5d7c86e5781c559bf2b6f7eb9df8c165eb4e2a"
+    "src/metric/data.py": "cacdf39ce28a874ec3bcc9973a5d7c86e5781c559bf2b6f7eb9df8c165eb4e2a",
+    "src/improvement/learned_gate.py": "be9a6a41d0024070f469f36032966cb8cee8a616c7db874eb191dfc826a9daad",
+    "src/improvement/uncertainty_refinement.py": "b4a1e54a78563dd68cf003b250cade5441e395e210e03c4f2b8f2bece023b0d8"
   },
   "crop": [
     45,
@@ -42,7 +54,7 @@
     "final": 30
   },
   "aggregation": "image-equal mean",
-  "dtype_protocol": "Keep the original FP32 map in A and C. Compute 0.94 times raw in FP64 as previously scored. Pass that exact scaled FP64 map into the same frozen local branch for D. Use the original FP32 RGB guide and mask operations in both local arms.",
+  "dtype_protocol": "Keep the original FP32 map in A and C. Compute 0.94 times raw in FP64 as previously scored. Pass that exact scaled FP64 map into the local proposal and learned update for D. Use FP32 RGB and cast input and proposal to FP32 for gate feature computation in C and D.",
   "case_rule": "Use the 240-image cohort. Take the upper middle row sorted by (D-B boundary delta, MATLAB ID) among boundary gains with D whole-image AbsRel below A, and among boundary regressions separately.",
   "input_sha256": {
     "split.csv": "bec5d0335d9fba31d75bc18e93301dd586b6814bc74a6380892a99e396ad2452",
@@ -59,10 +71,10 @@
     "statistic": "Image-equal paired mean, weighted by image counts of sampled scene clusters"
   },
   "software": {
-    "python": "3.10.22",
-    "numpy": "2.2.6",
-    "scipy": "1.15.3",
-    "h5py": "3.14.0",
+    "python": "3.13.5",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "h5py": "3.15.1",
     "opencv": "5.0.0",
     "opencv_threads": 1
   }
