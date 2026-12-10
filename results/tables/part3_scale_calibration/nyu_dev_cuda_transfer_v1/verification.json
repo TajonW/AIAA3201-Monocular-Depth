@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "inputs": "Frozen pair inventory, score CSV, CPU archive, output tables",
-  "pixel_level_scoring": "Produced by run_smith_cuda_transfer; this verifier does not reread depth arrays/GT.",
+  "pixel_level_scoring": "Produced by the original transfer scoring run; this verifier does not reread depth arrays/GT.",
   "images": 120,
   "scenes": 120,
   "four_arm_identical_valid_counts": true,

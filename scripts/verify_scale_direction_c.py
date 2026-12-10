@@ -236,8 +236,9 @@ def raw_verify(out, old, development, cache, scores, cache_root=ROOT, workers=1)
     from scipy.io import loadmat
     from scipy.ndimage import maximum_filter
     from threadpoolctl import threadpool_limits
-    from scripts.run_smith_scale_direction_c import learned, load_fusion_gate
+    from scripts.run_scale_direction_c import learned, load_fusion_gate
     from src.improvement.learned_gate import gradient
+    from src.improvement.run_scale_calibration import prediction_cache_path
 
     cv2.setNumThreads(1)
     train = loadmat(old / "data/nyu/splits.mat", variable_names=["trainNdxs"])
@@ -250,7 +251,7 @@ def raw_verify(out, old, development, cache, scores, cache_root=ROOT, workers=1)
     def verify_image(r, f):
 
         i = int(r["matlab_id"])
-        path = cache_root / r["path"]
+        path = prediction_cache_path(cache_root, r["path"])
         require(path.name == f"nyu_{i-1:04d}.npy" and "test654" not in str(path).lower(), "Unexpected cache path")
         blob = path.read_bytes()
         require(hashlib.sha256(blob).hexdigest() == r["sha256"], f"CPU map hash differs at {i}")
@@ -316,7 +317,7 @@ def main():
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--previous", required=True, type=Path)
     parser.add_argument("--old-clone", type=Path)
-    parser.add_argument("--cache-root", type=Path, default=ROOT, help="Root of the archived relative CPU cache paths")
+    parser.add_argument("--cache-root", type=Path, default=ROOT, help="Cache checkout or directory containing the calibration runs")
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     start = perf_counter()

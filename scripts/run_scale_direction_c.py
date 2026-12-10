@@ -25,7 +25,7 @@ from src.metric.metrics import CROP, MAX_DEPTH, MIN_DEPTH, evaluate_image
 
 
 ROOT = pilot.ROOT
-BASE = ROOT / "outputs/smith_scale_calibration"
+BASE = ROOT / pilot.CALIBRATION_OUTPUT
 PREVIOUS = BASE / "nyu_dev_optimization_v1"
 OUTPUT = BASE / "nyu_dev_scale_direction_c_v1"
 OLD = ROOT.parent / "CV-monocular-depth-project-3"
@@ -70,7 +70,7 @@ def load_manifest(previous, old, cache_root=ROOT):
     approved_sources = {"nyu_dev_sceneholdout_v1", "nyu_dev_60x60_v1", "new_cpu_fp32"}
     all_paths = set()
     for i, r in cache_by_id.items():
-        path = (cache_root / r["path"]).resolve()
+        path = pilot.prediction_cache_path(cache_root, r["path"]).resolve()
         if (r["source"] not in approved_sources or path.name != f"nyu_{i-1:04d}.npy"
                 or "test654" in str(path).lower() or path in all_paths):
             raise ValueError(f"Unexpected CPU map source for {i}")
@@ -147,7 +147,7 @@ def freeze(previous, output):
 
 
 def load_prediction(record, cache_root=ROOT):
-    blob = (cache_root / record["path"]).read_bytes()
+    blob = pilot.prediction_cache_path(cache_root, record["path"]).read_bytes()
     if hashlib.sha256(blob).hexdigest() != record["sha256"]:
         raise ValueError(f"CPU prediction hash mismatch for {record['matlab_id']}")
     return pilot.check_prediction(np.load(io.BytesIO(blob), allow_pickle=False))
@@ -370,7 +370,7 @@ def main():
     parser.add_argument("--previous", type=Path, default=PREVIOUS)
     parser.add_argument("--old-clone", type=Path, default=OLD)
     parser.add_argument("--output", type=Path, default=OUTPUT)
-    parser.add_argument("--cache-root", type=Path, default=ROOT, help="Root of the archived relative CPU cache paths")
+    parser.add_argument("--cache-root", type=Path, default=ROOT, help="Cache checkout or directory containing the calibration runs")
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)

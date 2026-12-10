@@ -14,7 +14,7 @@ from src.metric.data import NYU
 
 
 ROOT = pilot.ROOT
-BASE = ROOT / "outputs/smith_scale_calibration"
+BASE = ROOT / pilot.CALIBRATION_OUTPUT
 PREVIOUS = BASE / "nyu_dev_60x60_v1"
 HOLDOUT = BASE / "nyu_dev_sceneholdout_v1"
 DEFAULT = BASE / "nyu_dev_optimization_v1"

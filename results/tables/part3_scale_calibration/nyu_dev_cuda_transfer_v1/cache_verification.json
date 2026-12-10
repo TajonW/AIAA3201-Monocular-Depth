@@ -25,9 +25,8 @@
     "selection": {
       "count": 120,
       "source_repository": "https://github.com/TajonW/CV-monocular-depth-project",
-      "source_branch": "part3/smith-followup",
       "source_commit": "c1cb101f0c473ca8726a197ffe02834ae282c9fe",
-      "source_path": "results/tables/part3_smith/nyu_dev_sceneholdout_v1/sample.csv",
+      "published_sample_path": "results/tables/part3_scale_calibration/nyu_dev_sceneholdout_v1/sample.csv",
       "sample_sha256": "ebd0e396177c9412c3633a2441aa2fa9ed3eb6a70e2aeb6975d8478336325eaa",
       "matching_key": "matlab_id",
       "matlab_id_base": 1,

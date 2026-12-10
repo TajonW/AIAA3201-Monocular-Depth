@@ -1,0 +1,48 @@
+{
+  "base_commit": "f20407f9daf2ffcc11674110a82c74958bf550b5",
+  "changes": "The published copy replaces machine-specific run and cache paths. Referenced file hashes follow those replacements. Scores, IDs, parameters and source hashes are unchanged. The original publication provenance describes the source snapshot. The fusion artifacts were subsequently replaced in place using the released learned selector.",
+  "modified_metadata": {
+    "nyu_test654_fixed094_v1/frozen_config.json": {
+      "original_sha256": "6c1f3f9d5e28523ab441951854063b30b9b77b648527d7f52e181928f4e16222",
+      "published_sha256": "4c345c07084ccbf71ea92f333e366c33327979f7890a5df23db2b3924a86a0ea"
+    },
+    "nyu_test654_fixed094_v1/preflight.json": {
+      "original_sha256": "ecf8fbbf105a17fd609e6c5ae98a3d8137b3997a71f4bf67303a9602980f659c",
+      "published_sha256": "e2669dabd8f09833b1277bdba02b63e23b09a304d096aab8d7ffbb5f57d93526"
+    },
+    "nyu_dev_optimization_v1/development_prediction_manifest.csv": {
+      "original_sha256": "9abdfc6dffac28d62401a4d588a0055fe10a199e5eea3b76273d58b4646ea938",
+      "published_sha256": "14feb93365e3888703de4c976b354887fca1fd029a17f3222175f3b71724c7b5"
+    },
+    "nyu_dev_scale_direction_c_v1/frozen_config.json": {
+      "original_sha256": "482d72223703da39df50cc2041195bc1ee38f87bea36c0c2764cd8bda8b468ea",
+      "published_sha256": "7dc38eca8f5235d72afcdb29b97cbdd1eff06e4629c0bee26adac521fe1dc3b2",
+      "prior_published_sha256": "1f289abee9826ae0f0501fd71937d54dae214939dfe595e75ef12a469e1a24ca",
+      "update": "The same development cohorts were rescored with the published no-confidence gate."
+    },
+    "nyu_dev_cuda_transfer_v1/cache_verification.json": {
+      "prior_published_sha256": "16450dbbb23a6e788d7a1928ebfe1b59315f8f992c59b3f5b2ca75cebb9bd740",
+      "published_sha256": "2f0751014bfb8f42e4156bb2bca0c17247c999a2fe909a32630088031f893c76"
+    },
+    "nyu_dev_cuda_transfer_v1/verification.json": {
+      "prior_published_sha256": "5e24890f09086a59337cb26c6fca73541172095dacf861cef56ded81880cad3c",
+      "published_sha256": "6431ae98e0bafbcb9cc91a4421beb0478607d422c3f3d9c8805d49a3bc8cef90"
+    },
+    "nyu_dev_direction_b_half_curve_v1/frozen_config.json": {
+      "prior_published_sha256": "5ce231ab0ce0f3c19b07571e75085a5682a93fc6fa67a144266ee5e3b6ceaa4c",
+      "published_sha256": "f177594f4a4e15734684b0b974de9be88957e8e2b3038f23372bb6e7d794831f"
+    },
+    "nyu_dev_direction_b_v1/frozen_config.json": {
+      "prior_published_sha256": "ecafce6498598030d8fcf70ffb71cfbf112daac9eb759f29863089fa3873850c",
+      "published_sha256": "baf63afe5e4615331811759f0618541a9034e45d1ca25f1f6646856308fc9bdf"
+    }
+  },
+  "unchanged_payload_files": 50,
+  "fusion_checkpoint_sha256": "36a6bc6163ea0c7ee4afe8ef9d59010208cd7fde9f7a1872cbc781d6cbfea767",
+  "naming_update": {
+    "base_commit": "cc9c86a01bab2c5f6f01fb4679c3e00075d57c31",
+    "scope": "Neutral paths, labels, and references in the released file tree.",
+    "metadata_hashes": "Publication receipts and their dependent hashes reflect the path updates. Historical source digests and prediction hashes are preserved.",
+    "metrics": "No evaluation scores, sample IDs, model weights, or calibration parameters were changed."
+  }
+}

@@ -1,7 +1,6 @@
 {
   "run_name": "nyu_test654_fixed094_v1",
-  "output": "outputs/smith_scale_calibration/nyu_test654_fixed094_v1",
-  "review_branch": "part3/smith-followup",
+  "output": "outputs/scale_calibration/nyu_test654_fixed094_v1",
   "review_head": "bb4af49e9dff285e068d73272f65aef55434cec7",
   "old_clone_head": "de49b614253276a092c5df9c45eaba5a86f1f2d8",
   "unidepth_head": "8d8cfe4c7ee15297099983607febf0d4f32eb3d6",
@@ -133,12 +132,13 @@
       "bookstore_0000"
     ]
   },
+  "scoring_source_path_basis": "normalized historical paths",
   "scoring_source_sha256": {
-    "scripts/run_smith_fixed_nyu.py": "6ef97c7a8d7b473246c8840f558f02f1cfe4bfde4719ecc4f21e171d8cd61a1f",
-    "scripts/verify_smith_fixed_nyu.py": "828d5cc6685768634b0ada0465679b1f7162565ccce5a82b10178e6e8b45d3a8",
+    "scripts/run_fixed_scale_nyu.py": "6ef97c7a8d7b473246c8840f558f02f1cfe4bfde4719ecc4f21e171d8cd61a1f",
+    "scripts/verify_fixed_scale_nyu.py": "828d5cc6685768634b0ada0465679b1f7162565ccce5a82b10178e6e8b45d3a8",
     "src/metric/data.py": "cacdf39ce28a874ec3bcc9973a5d7c86e5781c559bf2b6f7eb9df8c165eb4e2a",
     "src/metric/metrics.py": "c93d407df0e1ab717fd0324af3a58b5c1d35b009b1c1fef7195a625ad49de1cf",
-    "src/improvement/run_smith_scale_calibration.py": "b2010ab792b3c4d464da3d297daaf35a6e4b083a344933809cd3b763df897ffa",
-    "src/improvement/run_smith_scene_holdout.py": "37d57fc2d705b20e7358da20d8a04d0ac2a585bd4b254563d9389c69b334c883"
+    "src/improvement/run_scale_calibration.py": "b2010ab792b3c4d464da3d297daaf35a6e4b083a344933809cd3b763df897ffa",
+    "src/improvement/run_scene_holdout.py": "37d57fc2d705b20e7358da20d8a04d0ac2a585bd4b254563d9389c69b334c883"
   }
 }

@@ -11,7 +11,7 @@ from time import perf_counter
 import h5py
 import numpy as np
 
-from scripts.prepare_smith_optimization import AFFINE, CONFIG, DEFAULT, FIXED_SCALE, FOLDS, OLD, SINGLE
+from scripts.prepare_scale_optimization import AFFINE, CONFIG, DEFAULT, FIXED_SCALE, FOLDS, OLD, SINGLE
 from src.improvement import run_scale_calibration as pilot
 from src.metric.metrics import CROP, MAX_DEPTH, MIN_DEPTH, evaluate_image
 
@@ -253,6 +253,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("cv", "final"))
     parser.add_argument("--old-clone", type=Path, default=OLD)
+    parser.add_argument("--cache-root", type=Path, default=pilot.ROOT,
+                        help="Cache checkout or directory containing the calibration runs")
     parser.add_argument("--output", type=Path, default=DEFAULT)
     args = parser.parse_args()
     output = args.output.resolve()
@@ -261,7 +263,8 @@ def main():
         raise ValueError("Frozen configuration differs or this stage already finished")
     entries = pilot.read_rows(output / "split.csv")
     subset = [r for r in entries if r["role"] == args.stage]
-    cache = {int(r["matlab_id"]): r for r in pilot.read_rows(output / "development_prediction_manifest.csv")}
+    cache = {int(r["matlab_id"]): {**r, "path": pilot.prediction_cache_path(args.cache_root, r["path"])}
+             for r in pilot.read_rows(output / "development_prediction_manifest.csv")}
     if (len(subset) != plan["counts"][f"{args.stage}_images"]
             or set(cache) != {int(r["matlab_id"]) for r in entries if r["role"] in ("cv", "final")}):
         raise ValueError("Selected IDs differ from the CPU prediction manifest")

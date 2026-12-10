@@ -149,9 +149,10 @@ def check_decisions(out, config):
     return selected, recommended
 
 
-def check_raw(out, old, split, cv, final, config):
+def check_raw(out, old, split, cv, final, config, cache_root):
     import h5py
     from scipy.io import loadmat
+    from src.improvement.run_scale_calibration import prediction_cache_path
 
     ds = old / "data/nyu/nyu_depth_v2_labeled.mat"
     dev = loadmat(old / "data/nyu/splits.mat", variable_names=["trainNdxs"])["trainNdxs"]
@@ -165,7 +166,7 @@ def check_raw(out, old, split, cv, final, config):
         for stage, methods in (("cv", cv), ("final", final)):
             for i in methods["raw"]:
                 cached = manifest[i]
-                path = Path(cached["path"])
+                path = prediction_cache_path(cache_root, cached["path"])
                 check(path.name == f"nyu_{i-1:04d}.npy" and "test654" not in str(path).lower(), "Unexpected prediction source")
                 blob = path.read_bytes()
                 check(hashlib.sha256(blob).hexdigest() == cached["sha256"], f"Cache changed {i}")
@@ -201,7 +202,7 @@ def check_raw(out, old, split, cv, final, config):
     return dict(stage_image_method_rows=checks, distinct_maps=len(manifest), max_metric_discrepancy=largest_error)
 
 
-def verify(out, old=None):
+def verify(out, old=None, cache_root=Path(__file__).resolve().parents[1]):
     start = perf_counter()
     config = read(out / "frozen_config.json")
     split, cv_ids, final_ids = check_split(out, config)
@@ -225,7 +226,7 @@ def verify(out, old=None):
                    final_images=len(final_ids), csv_scene_paired_intervals_and_gates=True,
                    selected=selected, recommended=recommended)
     if old:
-        receipt["independent_raw_metrics"] = check_raw(out, old, split, cv, final, config)
+        receipt["independent_raw_metrics"] = check_raw(out, old, split, cv, final, config, cache_root)
     receipt["seconds"] = perf_counter() - start
     return receipt
 
@@ -234,8 +235,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--old-clone", type=Path, help="Optional assets enable independent raw rescoring")
+    parser.add_argument("--cache-root", type=Path, default=Path(__file__).resolve().parents[1],
+                        help="Cache checkout or directory containing the calibration runs")
     args = parser.parse_args()
-    result = verify(args.run, args.old_clone)
+    result = verify(args.run, args.old_clone, args.cache_root)
     print(json.dumps(result, indent=2))
     if args.old_clone:
         with (args.run / "verification.json").open("x", encoding="utf-8") as f:

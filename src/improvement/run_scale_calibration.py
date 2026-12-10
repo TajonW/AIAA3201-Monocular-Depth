@@ -17,10 +17,22 @@ from src.metric.metrics import CROP, MAX_DEPTH, MIN_DEPTH, evaluate_image
 
 
 ROOT = Path(__file__).resolve().parents[2]
+CALIBRATION_OUTPUT = Path("outputs/scale_calibration")
 DEV_SPLIT = ROOT / "results/tables/direction_c/development_split.json"
 SEED, COUNT = 3202, 60
 SCALES = tuple(i / 400 for i in range(340, 461))
 METRICS = ("absrel", "rmse", "delta1")
+
+
+def prediction_cache_path(root, recorded_path):
+    """Resolve a manifest entry from a checkout or directly from its run directory."""
+    recorded = Path(recorded_path)
+    path = root / recorded
+    if not path.is_file() and recorded.is_relative_to(CALIBRATION_OUTPUT):
+        direct = root / recorded.relative_to(CALIBRATION_OUTPUT)
+        if direct.is_file():
+            return direct
+    return path
 
 
 def read_json(path):
@@ -74,7 +86,7 @@ def protocol(old):
 
 
 def load_legacy(old):
-    spec = importlib.util.spec_from_file_location("smith_cpu_evaluator", old / "src/metric/evaluate_nyu.py")
+    spec = importlib.util.spec_from_file_location("cpu_depth_evaluator", old / "src/metric/evaluate_nyu.py")
     legacy = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(legacy)
     return legacy

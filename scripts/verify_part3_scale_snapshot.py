@@ -9,13 +9,13 @@ from statistics import mean, median
 
 import numpy as np
 
-from . import verify_smith_fixed_nyu as fixed
-from . import verify_smith_optimization as optimization
-from . import verify_smith_scale_direction_c as combination
+from . import verify_fixed_scale_nyu as fixed
+from . import verify_scale_optimization as optimization
+from . import verify_scale_direction_c as combination
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = ROOT / "results/tables/part3_smith"
+DEFAULT = ROOT / "results/tables/part3_scale_calibration"
 METRICS = ("absrel", "rmse", "delta1")
 BASELINE = ("baseline", "calibrated")
 

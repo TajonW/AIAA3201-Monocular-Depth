@@ -14,7 +14,7 @@ from src.metric.data import NYU
 from . import run_scale_calibration as pilot
 
 
-RUNS = pilot.ROOT / "outputs/smith_scale_calibration"
+RUNS = pilot.ROOT / pilot.CALIBRATION_OUTPUT
 PRIOR = RUNS / "nyu_dev_60x60_v1"
 OUTPUT = RUNS / "nyu_dev_sceneholdout_v1"
 SEED, BOOTSTRAP_SEED = 3203, 3204

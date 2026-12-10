@@ -9,7 +9,7 @@ from statistics import mean
 import cv2
 import numpy as np
 
-from scripts.run_smith_scale_direction_c import learned, load_fusion_gate
+from scripts.run_scale_direction_c import learned, load_fusion_gate
 from src.improvement.learned_gate import gradient
 from src.improvement.run_direction_c import ROOT, crop_masks, grayscale, read_json, write_rows
 from src.improvement.run_direction_c_rgb_agreement import all_scores
@@ -17,7 +17,7 @@ from src.metric.data import NYU, load_splits
 from src.metric.metrics import CROP, MAX_DEPTH, MIN_DEPTH, evaluate_image
 
 
-EVIDENCE = ROOT / "results/tables/part3_smith"
+EVIDENCE = ROOT / "results/tables/part3_scale_calibration"
 
 
 def prediction(directory, index):

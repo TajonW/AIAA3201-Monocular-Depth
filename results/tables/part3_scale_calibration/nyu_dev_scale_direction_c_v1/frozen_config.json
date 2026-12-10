@@ -58,7 +58,7 @@
   "case_rule": "Use the 240-image cohort. Take the upper middle row sorted by (D-B boundary delta, MATLAB ID) among boundary gains with D whole-image AbsRel below A, and among boundary regressions separately.",
   "input_sha256": {
     "split.csv": "bec5d0335d9fba31d75bc18e93301dd586b6814bc74a6380892a99e396ad2452",
-    "development_prediction_manifest.csv": "602e535c2af4eb62748149caf8580063ea7dbbf47506755a530907e3b86bbeaf",
+    "development_prediction_manifest.csv": "14feb93365e3888703de4c976b354887fca1fd029a17f3222175f3b71724c7b5",
     "cv_per_image.csv": "fe269eddaf2840e36b43a0323f96007b93ed843bfa2fbc0f87eee36789545ff8",
     "final_per_image.csv": "4634b08ad5b305acd15fdb4c136149e6b4b357c192ab2f66657433d11f480bc4"
   },

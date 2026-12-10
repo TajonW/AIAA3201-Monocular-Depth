@@ -1,6 +1,6 @@
 # Monocular Metric Depth Estimation and Video Consistency
 
-AIAA 3201 Computer Vision · Tingzhi WANG and Dongyou LI
+AIAA 3201 Computer Vision team project
 
 We establish stereo, single-image metric-depth, and relative video-depth baselines. The main experiment learns where to apply local RGB-guided depth updates. A supplementary experiment calibrates the global metric scale and measures its interaction with the released learned RGB selector.
 
@@ -159,13 +159,13 @@ Direction B fits a fixed 0.94 multiplier on 60 NYU development images. The CPU F
 
 ```powershell
 # Verify the published tables, splits and paired aggregates from the repository alone.
-python -m scripts.verify_part3_smith_snapshot
+python -m scripts.verify_part3_scale_snapshot
 
-# Reproduce the application from the CUDA baseline cache and NYU data.
+# Render the application using NYU RGB and the cached CPU FP32 test prediction.
 python -m scripts.render_scale_calibrated_blur
 ```
 
-The application figure illustrates the original local RGB refinement after scale calibration. The application keeps the same focus pixel and blur parameters for both inputs. The effect uses the prediction at that pixel as its focus distance. The largest RGB changes are along the sofa boundary.
+The application compares the original CPU FP32 UniDepthV2 prediction on NYU image 435 with the same prediction scaled by 0.94 and refined by the frozen learned RGB selector. Both renderings share the focus pixel and blur parameters. The focus distances are 1.36 m and 1.28 m, using the median depth around that pixel in the original and scaled maps. The difference panel shows the maximum absolute RGB channel change at each pixel. [Application inputs and replay](docs/scale_calibration.md#reproduce-the-application)
 
 ## Representative visuals
 
@@ -175,16 +175,16 @@ The application figure illustrates the original local RGB refinement after scale
 | NYU metric baseline | [RGB, ground truth, predicted metric depth and absolute error](results/figures/metric/nyu_test654_representative_0001.png) |
 | Video depth and remaining artifacts | [Three-column MP4](results/videos/rollercoaster_70_rgb_da2_vda.mp4) · [Eight vehicle tracks](results/figures/video_analysis/vehicle_track_06_17_adjacent_jumps.png) · [Frame 56 thin support crop](results/figures/video_analysis/junction_frame_56_annotated.png) |
 | Direction C | [Doorframe improvement](results/figures/direction_c/test_largest_improvement_125.png) · [Shelf failure](results/figures/direction_c/test_largest_regression_88.png) · [Learned RGB improvement](results/figures/direction_c_learned_gate/no_confidence/nyu_0435_improvement.png) · [Learned RGB regression](results/figures/direction_c_learned_gate/no_confidence/nyu_0297_regression.png) |
-| Application | [Scale-calibrated depth refinement and blur](results/figures/direction_c/background_blur_scale_calibrated_refinement_nyu_0435.png) |
+| Application | [Background blur with fixed scale and frozen learned RGB refinement](results/figures/direction_c/background_blur_scale_calibrated_refinement_nyu_0435.png) |
 
-![Depth-aware background blur on NYU test image 435](results/figures/direction_c/background_blur_scale_calibrated_refinement_nyu_0435.png)
+![Depth-aware background blur on NYU test image 435 from raw depth and from scale calibration followed by frozen learned RGB refinement](results/figures/direction_c/background_blur_scale_calibrated_refinement_nyu_0435.png)
 
 ## Checks and attribution
 
 ```powershell
 python -m unittest discover -s tests -v
 python -m scripts.plot_vehicle_adjacent_jumps
-python -m scripts.verify_part3_smith_snapshot
+python -m scripts.verify_part3_scale_snapshot
 ```
 
 [Evaluation protocol, source and input provenance](docs/evaluation_protocol.md) · [Middlebury](https://vision.middlebury.edu/stereo/) · [NYU Depth V2](https://cs.nyu.edu/~silberman/datasets/nyu_depth_v2.html) · [StereoSGBM](https://docs.opencv.org/4.x/d2/d85/classcv_1_1StereoSGBM.html) · [Guided Image Filtering](https://people.csail.mit.edu/kaiming/eccv10/index.html) · [OneFormer](https://github.com/SHI-Labs/OneFormer)

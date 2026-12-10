@@ -25,23 +25,22 @@ from src.metric.metrics import CROP, MAX_DEPTH, MIN_DEPTH, evaluate_image
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNS = ROOT / "outputs/smith_scale_calibration"
+RUNS = ROOT / pilot.CALIBRATION_OUTPUT
 DEFAULT_OUTPUT = RUNS / "nyu_test654_fixed094_v1"
 OLD_RUN = Path("outputs/nyu/unidepth_v2_vits14_test654")
 DATASET = Path("data/nyu/nyu_depth_v2_labeled.mat")
 SPLITS = Path("data/nyu/splits.mat")
 MODEL = Path("checkpoints/nyu/unidepth-v2-vits14")
-BRANCH = "part3/smith-followup"
 SCALES = {"baseline": 1.0, "calibrated": 0.94}
 METRICS = ("absrel", "rmse", "delta1")
 OLD_METRICS = {"absrel": "absrel", "rmse": "rmse_m", "delta1": "delta1"}
 BOOTSTRAP_SEED, BOOTSTRAP_DRAWS = 3205, 10000
 TOLERANCE = 1e-12
-LOG = logging.getLogger("smith-formal")
+LOG = logging.getLogger("fixed-scale-test")
 
 
 def log_to(output):
-    logger = logging.getLogger("smith-formal")
+    logger = logging.getLogger("fixed-scale-test")
     for handler in logger.handlers[:]:
         logger.removeHandler(handler)
         handler.close()
@@ -188,9 +187,6 @@ def checked_map(path, ref):
 
 def freeze(old, output):
     start = perf_counter()
-    repo_branch = git(ROOT, "branch", "--show-current")
-    if repo_branch != BRANCH:
-        raise ValueError(f"Expected {BRANCH}, found {repo_branch}")
     repo_state = git(ROOT, "status", "--short", "--branch", "--untracked-files=all")
     LOG.info("Review checkout: %s", repo_state.replace("\n", " | "))
     LOG.info("Old checkout: %s", git(old, "status", "--short", "--branch", "--untracked-files=all").replace("\n", " | "))
@@ -201,7 +197,7 @@ def freeze(old, output):
     try:
         hashes, previous_ids, development = lock_development(old, dataset)
         config = dict(
-            run_name=output.name, output=str(output), review_branch=repo_branch,
+            run_name=output.name, output=str(output),
             review_head=git(ROOT, "rev-parse", "HEAD"), old_clone_head=git(old, "rev-parse", "HEAD"),
             unidepth_head=git(old / "external/UniDepth", "rev-parse", "HEAD"), software=software(),
             development_evidence_sha256=hashes, scales=SCALES, expected_images=654, crop=list(CROP),
@@ -225,7 +221,7 @@ def freeze(old, output):
     finally:
         dataset.close()
     config["scoring_source_sha256"] = {p: sha256(ROOT / p) for p in (
-        "scripts/run_smith_fixed_nyu.py", "scripts/verify_smith_fixed_nyu.py", "src/metric/data.py",
+        "scripts/run_fixed_scale_nyu.py", "scripts/verify_fixed_scale_nyu.py", "src/metric/data.py",
         "src/metric/metrics.py", "src/improvement/run_scale_calibration.py",
         "src/improvement/run_scene_holdout.py")}
     pilot.write_json(output / "frozen_config.json", config)

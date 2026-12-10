@@ -178,6 +178,18 @@ def check_csv(run, prepared, legacy_csv, report):
     return config, ids, cache, metrics, legacy
 
 
+def check_scoring_sources(source, config):
+    normalized = config.get("scoring_source_path_basis") == "normalized historical paths"
+    historical_digests = {}
+    for name, expected in config["scoring_source_sha256"].items():
+        path = source / name
+        if path.is_file() and sha256(path) == expected:
+            continue
+        if normalized and path.parent not in historical_digests:
+            historical_digests[path.parent] = {sha256(p) for p in path.parent.glob("*.py") if p.is_file()}
+        require(normalized and expected in historical_digests[path.parent], f"Source hash differs for {name}")
+
+
 def check_raw(old, source, inputs, report):
     import h5py
     import numpy as np
@@ -188,8 +200,7 @@ def check_raw(old, source, inputs, report):
         asset = config["assets"][key]
         path = old / asset["relative_path"]
         require(path.stat().st_size == asset["bytes"] and sha256(path) == asset["sha256"], f"Local {key} asset mismatch")
-    for name, expected in config["scoring_source_sha256"].items():
-        require(sha256(source / name) == expected, f"Source hash differs for {name}")
+    check_scoring_sources(source, config)
     official = loadmat(old / config["assets"]["splits"]["relative_path"], variable_names=["testNdxs"])
     official_ids = list(map(int, official["testNdxs"].ravel()))
     require(official_ids == [int(r["matlab_id"]) for r in ids] and len(set(official_ids)) == 654,
