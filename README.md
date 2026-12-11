@@ -1,5 +1,7 @@
 # Monocular Metric Depth Estimation and Video Consistency
 
+[Project page and demos](https://tajonw.github.io/AIAA3201-Monocular-Depth/)
+
 AIAA 3201 Computer Vision team project
 
 We establish stereo, single-image metric-depth, and relative video-depth baselines. The main experiment learns where to apply local RGB-guided depth updates. A supplementary experiment calibrates the global metric scale and measures its interaction with the released learned RGB selector.
