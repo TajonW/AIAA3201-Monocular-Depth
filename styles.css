@@ -155,9 +155,9 @@ video { width: 100%; aspect-ratio: 1944 / 488; background: #151821; }
 
 .app-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .72rem; margin-top: .88rem; }
 .app-pair figure { padding: .48rem; border-color: var(--section-line); }
-.app-pair .crop { background-image: url("assets/nyu-0435-background-blur.png"); background-size: 334% auto; aspect-ratio: 4 / 3; }
-.app-raw { background-position: .73% 94.5%; }
-.app-refined { background-position: 45.55% 94.5%; }
+.app-pair .crop { background-image: url("assets/nyu-0435-background-blur.png"); background-size: 340.9091% auto; aspect-ratio: 4 / 3; }
+.app-raw { background-position: 0.9434% 95.5272%; }
+.app-refined { background-position: 44.4969% 95.5272%; }
 .app-pair figcaption { padding: .4rem .16rem .1rem; color: var(--section-ink); font-weight: 680; line-height: 1.28; }
 .theme-app .detail-body img { border-radius: .35rem; }
 

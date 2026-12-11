@@ -178,15 +178,15 @@
             <figcaption data-zh="原始 UniDepthV2 深度">Original UniDepthV2 depth</figcaption>
           </figure>
           <figure data-motion>
-            <div class="crop app-refined" role="img" aria-label="Background blur with depth scaled by 0.94 and then locally refined" data-zh-aria-label="用 0.94 校准后再做局部灰度细化的深度渲染的背景虚化"></div>
-            <figcaption data-zh="0.94 校准＋局部灰度细化">0.94 scale + local grayscale refinement</figcaption>
+            <div class="crop app-refined" role="img" aria-label="Background blur with depth scaled by 0.94 and refined by the frozen learned RGB selector" data-zh-aria-label="用乘以 0.94 后再经冻结的学习式 RGB 筛选器细化的深度渲染的背景虚化"></div>
+            <figcaption data-zh="0.94 校准＋冻结的学习式 RGB 细化">0.94 scale + frozen learned RGB refinement</figcaption>
           </figure>
         </div>
         <p class="context" data-motion data-zh="两张图使用同一焦点像素和相同的虚化参数。">Both renders use the same focus pixel and blur settings.</p>
         <details class="disclosure" data-motion>
           <summary data-zh="展开完整虚化对照">Full blur comparison</summary>
           <figure class="detail-body">
-            <a href="assets/nyu-0435-background-blur.png"><img src="assets/nyu-0435-background-blur.png" width="3125" height="1775" loading="lazy" alt="NYU image 435. Original and calibrated-refined depth, their rendered blur outputs, and the RGB difference map." data-zh-alt="NYU 图 #435 的原始深度、校准细化深度、对应的两张虚化图及 RGB 差异图。"></a>
+            <a href="assets/nyu-0435-background-blur.png"><img src="assets/nyu-0435-background-blur.png" width="1800" height="1022" loading="lazy" alt="NYU image 435. Original depth, depth after scale calibration and frozen learned RGB refinement, their rendered blur outputs, and the RGB difference map." data-zh-alt="NYU 图 #435 的原始深度、尺度校准与冻结的学习式 RGB 筛选器细化后的深度、对应的两张虚化图及 RGB 差异图。"></a>
             <figcaption class="note" data-zh="原始深度与校准深度的对焦距离分别为 1.36 米和 1.28 米。RGB 差异主要集中在前景轮廓附近。">Focus distances are 1.36 m for original depth and 1.28 m after scaling. RGB differences cluster near the foreground contour.</figcaption>
           </figure>
         </details>
